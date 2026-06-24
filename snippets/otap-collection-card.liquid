@@ -1,0 +1,42 @@
+{% comment %}
+  OTAP Collection Card Snippet
+{% endcomment %}
+
+{%- liquid
+  assign title = custom_title | default: collection.title
+  assign image = custom_image | default: collection.image | default: collection.products.first.featured_image
+  assign item_count = collection.all_products_count | default: 0
+-%}
+
+<a href="{{ collection.url }}" class="otap-card otap-anim">
+  
+  <!-- Tech Brackets -->
+  <span class="c-bracket cb-tl"></span><span class="c-bracket cb-tr"></span>
+  <span class="c-bracket cb-bl"></span><span class="c-bracket cb-br"></span>
+
+  <!-- Background Image -->
+  <div class="otap-card__img-wrap">
+    {%- if image != blank -%}
+      <img src="{{ image | image_url: width: 800 }}" alt="{{ title | escape }}" class="otap-card__img" loading="lazy">
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'otap-card__img placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <!-- Top HUD Element -->
+  <div class="otap-card__top-hud">
+    <span class="hud-tag">DATA_COUNT // {{ item_count }} ARTIFACTS</span>
+    <span class="hud-barcode"></span>
+  </div>
+
+  <!-- Bottom Content -->
+  <div class="otap-card__content">
+    <!-- JS target for decryption effect -->
+    <h3 class="otap-card__title js-decrypt-text" data-text="{{ title }}">{{ title }}</h3>
+    
+    <span class="otap-card__btn">
+      ACCESS_SECTOR 
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </div>
+</a>

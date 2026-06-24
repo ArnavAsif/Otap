@@ -1,0 +1,449 @@
+{% comment %}
+  Premium Anime Category Grid
+  - Pure CSS Grid layout
+  - Mobile horizontal scroll (Swipe)
+  - Hover effects: Image scale, border glow, arrow animation
+  - Customizable theme color per card (to match the image's red/blue vibe)
+{% endcomment %}
+
+{%- style -%}
+  .section-{{ section.id }} {
+    --bg-color: {{ section.settings.bg_color }};
+    --text-main: {{ section.settings.text_color }};
+    --text-muted: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};
+    --padding-top: {{ section.settings.padding_top }}px;
+    --padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: var(--bg-color);
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    font-family: var(--font-body-family), 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .otap-cat__container {
+    max-width: 1600px;
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  /* ===== HEADER ===== */
+  .otap-cat__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 12px;
+  }
+
+  .otap-cat__title {
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 800;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .otap-cat__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+
+  .otap-cat__view-all svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  .otap-cat__view-all:hover {
+    color: var(--text-main);
+  }
+
+  .otap-cat__view-all:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* ===== GRID ===== */
+  .otap-cat__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  /* ===== CARD ===== */
+  .otap-cat__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 340px;
+    border-radius: 6px;
+    overflow: hidden;
+    text-decoration: none;
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    isolation: isolate;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* Card Background Image */
+  .otap-cat__card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Overlay Gradient to make text readable */
+  .otap-cat__card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to right, 
+      rgba(0,0,0,0.85) 0%, 
+      rgba(0,0,0,0.4) 40%, 
+      rgba(0,0,0,0) 100%
+    );
+    transition: opacity 0.4s ease;
+  }
+
+  /* Inner Content */
+  .otap-cat__card-content {
+    padding: 30px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .otap-cat__card-title {
+    color: #ffffff;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 4px 0;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+
+  .otap-cat__card-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+  }
+
+  /* Arrow Button */
+  .otap-cat__card-action {
+    padding: 0 24px 30px;
+  }
+
+  .otap-cat__btn-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .otap-cat__btn-circle svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  /* ===== HOVER EFFECTS ===== */
+  .otap-cat__card:hover .otap-cat__card-bg {
+    transform: scale(1.08);
+  }
+
+  .otap-cat__card:hover {
+    border-color: var(--card-theme);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.05);
+  }
+
+  .otap-cat__card:hover .otap-cat__btn-circle {
+    background: var(--card-theme);
+    border-color: var(--card-theme);
+    color: #000; /* Assuming dark icon on bright button */
+    transform: scale(1.05);
+  }
+
+  .otap-cat__card:hover .otap-cat__btn-circle svg {
+    transform: translateX(3px);
+  }
+
+  /* Tech visual accent on the top right */
+  .otap-cat__card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 3px;
+    background: var(--card-theme);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .otap-cat__card:hover::after {
+    opacity: 1;
+  }
+
+  /* ===== MOBILE (Swipe Scroll) ===== */
+  @media (max-width: 990px) {
+    .otap-cat__header {
+      align-items: center;
+      padding-bottom: 8px;
+    }
+    
+    .otap-cat__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      gap: 16px;
+      padding-bottom: 10px; /* space for potential shadow */
+    }
+
+    .otap-cat__grid::-webkit-scrollbar {
+      display: none; /* Safari/Chrome */
+    }
+
+    .otap-cat__card {
+      flex: 0 0 85%; /* 85% width so the next card peeks out */
+      scroll-snap-align: center;
+      height: 300px;
+    }
+    
+    /* On mobile, make button solid by default for better visibility */
+    .otap-cat__btn-circle {
+      border-color: var(--card-theme);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .otap-cat__card * { transition: none !important; transform: none !important; }
+  }
+{%- endstyle -%}
+
+<section class="section-{{ section.id }}">
+  <div class="otap-cat__container">
+    
+    <div class="otap-cat__header">
+      <h2 class="otap-cat__title">{{ section.settings.heading }}</h2>
+      
+      {% if section.settings.view_all_link != blank %}
+        <a href="{{ section.settings.view_all_link }}" class="otap-cat__view-all">
+          {{ section.settings.view_all_text }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="otap-cat__grid">
+      {% for block in section.blocks %}
+        {%- assign theme_color = block.settings.theme_color | default: '#ffffff' -%}
+        
+        <a href="{{ block.settings.link }}" class="otap-cat__card" style="--card-theme: {{ theme_color }};" {{ block.shopify_attributes }}>
+          
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 600 | image_tag: class: 'otap-cat__card-bg', loading: 'lazy', alt: block.settings.title }}
+          {% else %}
+            {{ 'collection-1' | placeholder_svg_tag: 'otap-cat__card-bg' }}
+          {% endif %}
+          
+          <div class="otap-cat__card-overlay"></div>
+
+          <div class="otap-cat__card-content">
+            <h3 class="otap-cat__card-title">{{ block.settings.title }}</h3>
+            {% if block.settings.subtitle != blank %}
+              <span class="otap-cat__card-subtitle">{{ block.settings.subtitle }}</span>
+            {% endif %}
+          </div>
+
+          <div class="otap-cat__card-action">
+            <div class="otap-cat__btn-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+          </div>
+          
+        </a>
+      {% else %}
+        <!-- Fallback if no blocks are added -->
+        {% for i in (1..4) %}
+          <div class="otap-cat__card" style="--card-theme: #facc15;">
+            {{ 'collection-' | append: i | placeholder_svg_tag: 'otap-cat__card-bg' }}
+            <div class="otap-cat__card-overlay"></div>
+            <div class="otap-cat__card-content">
+              <h3 class="otap-cat__card-title">Category {{ i }}</h3>
+              <span class="otap-cat__card-subtitle">カテゴリー</span>
+            </div>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Anime Categories",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "EXPLORE CATEGORIES"
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Text",
+      "default": "VIEW ALL"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "APPAREL"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle (e.g. Japanese)",
+          "default": "アパレル"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
+        },
+        {
+          "type": "color",
+          "id": "theme_color",
+          "label": "Card Hover/Accent Color",
+          "info": "Changes the button and border color on hover to match the image vibe.",
+          "default": "#ef4444"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Anime Categories",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "APPAREL",
+            "subtitle": "アパレル",
+            "theme_color": "#ef4444"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "FIGURES",
+            "subtitle": "フィギュア",
+            "theme_color": "#38bdf8"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "POSTERS",
+            "subtitle": "ポスター",
+            "theme_color": "#ffffff"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "ACCESSORIES",
+            "subtitle": "アクセサリー",
+            "theme_color": "#facc15"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

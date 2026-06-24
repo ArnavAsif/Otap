@@ -1,0 +1,813 @@
+{% comment %}
+  OTAP Main Collection Page
+  - Uses premium vs-card design
+  - Dynamic collection title & description
+  - Pagination included
+  - Vertical grid on mobile (2 columns) for better browsing
+{% endcomment %}
+
+{%- liquid
+  assign columns_desktop = section.settings.columns_desktop | default: 4
+  assign products_per_page = section.settings.products_per_page | default: 16
+  assign btn_text = section.settings.btn_text | default: 'ADD TO CART'
+  
+  assign bg_color = section.settings.bg_color | default: '#050505'
+  assign text_color = section.settings.text_color | default: '#ffffff'
+  assign accent_color = section.settings.accent_color | default: '#facc15'
+-%}
+
+{%- style -%}
+#otap-coll-{{ section.id }} {
+  --vs-bg:       {{ bg_color }};
+  --vs-text:     {{ text_color }};
+  --vs-accent:   {{ accent_color }};
+  --vs-cols:     {{ columns_desktop }};
+  --fs-h-desk:   {{ section.settings.heading_size_desktop | default: 56 }}px;
+  --fs-h-mob:    {{ section.settings.heading_size_mobile | default: 36 }}px;
+  --fs-ct-desk:  {{ section.settings.card_title_size_desktop | default: 18 }}px;
+  --fs-ct-mob:   {{ section.settings.card_title_size_mobile | default: 14 }}px;
+}
+{%- endstyle -%}
+
+<!-- ══════════════════════════════════════════
+     SECTION
+══════════════════════════════════════════ -->
+<section id="otap-coll-{{ section.id }}" class="otap-coll">
+
+  <!-- Ambient Glows -->
+  <div class="otap-coll__ambient otap-coll__ambient--1" aria-hidden="true"></div>
+  <div class="otap-coll__ambient otap-coll__ambient--2" aria-hidden="true"></div>
+  <div class="otap-coll__noise" aria-hidden="true"></div>
+
+  <div class="otap-coll__container">
+
+    <!-- COLLECTION HEADER -->
+    <div class="otap-coll__header otap-anim" data-otap-anim>
+      <div class="otap-coll__eyebrow">
+        <span class="otap-coll__line" aria-hidden="true"></span>
+        <span>SYSTEM ARCHIVE</span>
+        <span class="otap-coll__line" aria-hidden="true"></span>
+      </div>
+      <h1 class="otap-coll__title">
+        {{ collection.title }}
+        <span class="otap-coll__title-bar" aria-hidden="true"></span>
+      </h1>
+      
+      <div class="otap-coll__meta">
+        <span class="otap-coll__count">// {{ collection.all_products_count }} ARTIFACTS FOUND</span>
+      </div>
+
+      {%- if collection.description != blank -%}
+        <div class="otap-coll__desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+
+    <!-- COLLECTION GRID WITH PAGINATION -->
+    {% paginate collection.products by products_per_page %}
+      <div class="otap-coll__grid" id="otap-coll-grid-{{ section.id }}">
+
+        {%- if collection.products.size > 0 -%}
+          {%- for product in collection.products -%}
+            
+            {%- comment -%} Calculate staggered delay for animations (resets every row) {%- endcomment -%}
+            {%- assign delay_mod = forloop.index0 | modulo: columns_desktop -%}
+            
+            {%- comment -%} Continuous numbering across pages {%- endcomment -%}
+            {%- assign absolute_index = paginate.current_offset | plus: forloop.index -%}
+            {%- assign num = absolute_index | prepend: '0' | slice: -2, 2 -%}
+
+            <!-- OTAP VS-CARD -->
+            <div class="vs-card otap-anim" data-otap-anim data-otap-delay="{{ delay_mod }}">
+
+              <div class="vs-card__shell" aria-hidden="true">
+                <span class="vs-card__num">{{ num }}</span>
+                <span class="vs-card__corner vs-card__corner--tl"></span>
+                <span class="vs-card__corner vs-card__corner--tr"></span>
+                <span class="vs-card__corner vs-card__corner--bl"></span>
+                <span class="vs-card__corner vs-card__corner--br"></span>
+              </div>
+
+              <a href="{{ product.url }}" class="vs-card__img-wrap" tabindex="-1" aria-hidden="true">
+                {%- if product.featured_image != blank -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 480 }}"
+                    srcset="
+                      {{ product.featured_image | image_url: width: 320 }} 320w,
+                      {{ product.featured_image | image_url: width: 480 }} 480w,
+                      {{ product.featured_image | image_url: width: 640 }} 640w
+                    "
+                    sizes="(max-width:768px) 50vw, 25vw"
+                    alt="{{ product.title | escape }}"
+                    class="vs-card__img"
+                    loading="lazy"
+                    width="480"
+                    height="600"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'vs-card__img vs-card__img--ph' }}
+                {%- endif -%}
+              </a>
+
+              <div class="vs-card__body">
+                <div class="vs-card__meta">
+                  <span class="vs-card__vendor">{{ product.vendor | default: 'OTAP' }}</span>
+                  {%- if product.available -%}
+                    <span class="vs-card__badge">
+                      {{ section.settings.label_in_stock | default: 'IN STOCK' }}
+                    </span>
+                  {%- else -%}
+                    <span class="vs-card__badge vs-card__badge--out">
+                      {{ section.settings.label_sold_out | default: 'SOLD OUT' }}
+                    </span>
+                  {%- endif -%}
+                </div>
+
+                <a href="{{ product.url }}" class="vs-card__name-link">
+                  <h3 class="vs-card__name">{{ product.title }}</h3>
+                </a>
+
+                <div class="vs-card__foot">
+                  <span class="vs-card__price">
+                    {{ product.selected_or_first_available_variant.price | money }}
+                  </span>
+
+                  {%- if product.available -%}
+                    <button
+                      type="button"
+                      class="vs-card__atc js-otap-atc"
+                      data-id="{{ product.selected_or_first_available_variant.id }}"
+                      aria-label="Add {{ product.title | escape }} to cart"
+                    >
+                      <span class="vs-card__atc-label">{{ btn_text }}</span>
+                      <svg class="vs-card__atc-plus" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                        <line x1="12" y1="4" x2="12" y2="20"/>
+                        <line x1="4"  y1="12" x2="20" y2="12"/>
+                      </svg>
+                      <span class="vs-card__atc-spinner" aria-hidden="true"></span>
+                    </button>
+                  {%- else -%}
+                    <button type="button" class="vs-card__atc vs-card__atc--out" disabled aria-disabled="true">
+                      {{ section.settings.label_sold_out | default: 'SOLD OUT' }}
+                    </button>
+                  {%- endif -%}
+                </div>
+              </div>
+
+            </div>
+            <!-- /OTAP VS-CARD -->
+
+          {%- endfor -%}
+
+        {%- else -%}
+          <div class="otap-coll__empty">
+            <p>NO ARTIFACTS FOUND IN THIS ARCHIVE.</p>
+            <a href="/collections/all" class="otap-coll__btn-empty">RETURN TO DATABASE</a>
+          </div>
+        {%- endif -%}
+
+      </div><!-- /grid -->
+
+      <!-- PAGINATION -->
+      {%- if paginate.pages > 1 -%}
+        <div class="otap-coll__pagination">
+          {{ paginate | default_pagination: previous: 'PREV', next: 'NEXT' }}
+        </div>
+      {%- endif -%}
+
+    {% endpaginate %}
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STYLES
+══════════════════════════════════════════ -->
+<style>
+/* ── SECTION ── */
+#otap-coll-{{ section.id }} {
+  position: relative;
+  background: var(--vs-bg);
+  color: var(--vs-text);
+  padding: {{ section.settings.padding_top | default: 80 }}px 0
+           {{ section.settings.padding_bottom | default: 100 }}px;
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+/* ── AMBIENT GLOW ── */
+#otap-coll-{{ section.id }} .otap-coll__ambient {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+#otap-coll-{{ section.id }} .otap-coll__ambient--1 {
+  top: -100px; left: -200px;
+  background: radial-gradient(circle, var(--vs-accent) 0%, transparent 65%);
+  opacity: 0.08;
+  animation: otap-drift 18s ease-in-out infinite alternate;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__ambient--2 {
+  top: 40%; right: -200px;
+  background: radial-gradient(circle, var(--vs-accent) 0%, transparent 65%);
+  opacity: 0.06;
+  animation: otap-drift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes otap-drift {
+  from { transform: translate(0,0); }
+  to   { transform: translate(40px,50px); }
+}
+
+#otap-coll-{{ section.id }} .otap-coll__noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── CONTAINER ── */
+#otap-coll-{{ section.id }} .otap-coll__container {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── HEADER ── */
+#otap-coll-{{ section.id }} .otap-coll__header {
+  text-align: center;
+  margin-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--vs-accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__title {
+  font-size: var(--fs-h-desk);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 16px;
+  position: relative;
+  display: inline-block;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__title-bar {
+  display: block;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 3px;
+  width: 0;
+  background: var(--vs-accent);
+  box-shadow: 0 0 15px var(--vs-accent);
+  border-radius: 2px;
+  transition: width 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__header.otap-visible .otap-coll__title-bar { width: 100%; }
+
+#otap-coll-{{ section.id }} .otap-coll__meta {
+  margin-top: 20px;
+  color: var(--vs-accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__desc {
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.6);
+  margin: 20px 0 0;
+}
+
+/* ── SCROLL ANIM ── */
+#otap-coll-{{ section.id }} .otap-anim {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
+              transform 0.65s cubic-bezier(0.16,1,0.3,1);
+  will-change: opacity, transform;
+}
+
+#otap-coll-{{ section.id }} .otap-anim.otap-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#otap-coll-{{ section.id }} .vs-card.otap-anim {
+  transition-delay: calc(var(--otap-d, 0) * 100ms);
+}
+
+/* ── GRID ── */
+#otap-coll-{{ section.id }} .otap-coll__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--vs-cols), 1fr);
+  gap: 80px 24px;
+  align-items: start;
+}
+
+/* ══════════════════════════════
+   VS-CARD (Exact original CSS)
+══════════════════════════════ */
+#otap-coll-{{ section.id }} .vs-card {
+  position: relative; display: flex; flex-direction: column; padding-top: 56px;
+}
+#otap-coll-{{ section.id }} .vs-card__shell {
+  position: absolute; inset: 56px 0 0 0; background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; overflow: hidden;
+  z-index: 0; transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__shell {
+  border-color: rgba(255,255,255,0.18); box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+}
+#otap-coll-{{ section.id }} .vs-card__num {
+  position: absolute; top: -10px; right: 8px; font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 900; line-height: 1; color: rgba(255,255,255,0.025);
+  user-select: none; pointer-events: none; transition: color 0.35s ease;
+}
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__num { color: rgba(255,255,255,0.05); }
+#otap-coll-{{ section.id }} .vs-card__corner {
+  position: absolute; width: 14px; height: 14px; border: 1px solid rgba(255,255,255,0.18);
+  z-index: 1; transition: border-color 0.35s ease;
+}
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__corner { border-color: var(--vs-accent); }
+#otap-coll-{{ section.id }} .vs-card__corner--tl { top:13px; left:13px; border-right:none; border-bottom:none; }
+#otap-coll-{{ section.id }} .vs-card__corner--tr { top:13px; right:13px; border-left:none; border-bottom:none; }
+#otap-coll-{{ section.id }} .vs-card__corner--bl { bottom:13px; left:13px; border-right:none; border-top:none; }
+#otap-coll-{{ section.id }} .vs-card__corner--br { bottom:13px; right:13px; border-left:none; border-top:none; }
+#otap-coll-{{ section.id }} .vs-card__img-wrap {
+  position: relative; z-index: 2; display: block; width: 80%; margin: -56px auto 0;
+  aspect-ratio: 4 / 5; transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); will-change: transform;
+}
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__img-wrap { transform: translateY(-16px) scale(1.05) rotate(2.5deg); }
+#otap-coll-{{ section.id }} .vs-card__img {
+  width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 16px 24px rgba(0,0,0,0.55)); transition: filter 0.5s ease;
+}
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__img {
+  filter: drop-shadow(0 24px 32px rgba(0,0,0,0.75)) drop-shadow(0 0 16px rgba(255,255,255,0.07));
+}
+#otap-coll-{{ section.id }} .vs-card__img--ph { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 24px; }
+#otap-coll-{{ section.id }} .vs-card__body { position: relative; z-index: 2; padding: 20px 20px 28px; display: flex; flex-direction: column; flex: 1; }
+#otap-coll-{{ section.id }} .vs-card__meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+#otap-coll-{{ section.id }} .vs-card__vendor { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+#otap-coll-{{ section.id }} .vs-card__badge { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vs-accent); background: rgba(255,255,255,0.07); padding: 3px 9px; border-radius: 99px; }
+#otap-coll-{{ section.id }} .vs-card__badge--out { color: #ff4444; background: rgba(255,68,68,0.1); }
+#otap-coll-{{ section.id }} .vs-card__name-link { text-decoration: none; color: inherit; display: block; }
+#otap-coll-{{ section.id }} .vs-card__name {
+ font-size: var(--fs-ct-desk); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.35; margin: 0 0 auto; padding-bottom: 20px; color: var(--vs-text); transition: color 0.25s ease;
+}
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__name { color: var(--vs-accent); }
+#otap-coll-{{ section.id }} .vs-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.06); }
+#otap-coll-{{ section.id }} .vs-card__price { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.04em; color: var(--vs-text); }
+#otap-coll-{{ section.id }} .vs-card__atc {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; background: transparent; border: 1px solid rgba(255,255,255,0.18); border-radius: 99px; color: var(--vs-text); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; flex-shrink: 0; overflow: hidden; transition: all 0.3s ease;
+}
+#otap-coll-{{ section.id }} .vs-card__atc:not(:disabled):hover,
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__atc:not(:disabled) {
+  background: var(--vs-accent); border-color: var(--vs-accent); color: #000; box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+#otap-coll-{{ section.id }} .vs-card__atc-plus { flex-shrink: 0; transition: transform 0.3s ease; }
+#otap-coll-{{ section.id }} .vs-card:hover .vs-card__atc:not(:disabled) .vs-card__atc-plus { transform: rotate(90deg); }
+#otap-coll-{{ section.id }} .vs-card__atc--out { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+#otap-coll-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-label,
+#otap-coll-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-plus { opacity: 0; }
+#otap-coll-{{ section.id }} .vs-card__atc-spinner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
+#otap-coll-{{ section.id }} .vs-card__atc-spinner::after { content: ''; width: 14px; height: 14px; border: 2px solid rgba(0,0,0,0.2); border-top-color: currentColor; border-radius: 50%; }
+#otap-coll-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-spinner { opacity: 1; }
+#otap-coll-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-spinner::after { animation: na2-spin 0.7s linear infinite; }
+@keyframes na2-spin { to { transform: rotate(360deg); } }
+#otap-coll-{{ section.id }} .vs-card__atc.is-added { background: #22c55e; border-color: #22c55e; color: #000; }
+
+/* ── EMPTY STATE ── */
+#otap-coll-{{ section.id }} .otap-coll__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__btn-empty {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: transparent;
+  color: var(--vs-accent);
+  border: 1px solid var(--vs-accent);
+  text-decoration: none;
+  font-weight: 800;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+#otap-coll-{{ section.id }} .otap-coll__btn-empty:hover {
+  background: var(--vs-accent);
+  color: #000;
+}
+
+/* ── PAGINATION (Styled like Terminal/Cyberpunk) ── */
+#otap-coll-{{ section.id }} .otap-coll__pagination {
+  margin-top: 80px;
+  text-align: center;
+}
+
+#otap-coll-{{ section.id }} .pagination {
+  display: inline-flex;
+  list-style: none;
+  padding: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+#otap-coll-{{ section.id }} .pagination span,
+#otap-coll-{{ section.id }} .pagination a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+#otap-coll-{{ section.id }} .pagination a:hover {
+  border-color: var(--vs-accent);
+  color: var(--vs-accent);
+  background: rgba(250,204,21,0.1);
+}
+
+#otap-coll-{{ section.id }} .pagination .current {
+  background: var(--vs-accent);
+  border-color: var(--vs-accent);
+  color: #000;
+  box-shadow: 0 0 15px rgba(250,204,21,0.4);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1280px) {
+  #otap-coll-{{ section.id }} .otap-coll__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  #otap-coll-{{ section.id }} .otap-coll__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  #otap-coll-{{ section.id }} {
+    padding: 50px 0 80px;
+  }
+  #otap-coll-{{ section.id }} .otap-coll__container {
+    padding: 0 16px;
+  }
+  #otap-coll-{{ section.id }} .otap-coll__header {
+    margin-bottom: 50px;
+  }
+  #otap-coll-{{ section.id }} .otap-coll__title {
+    font-size: var(--fs-h-mob);
+  }
+  #otap-coll-{{ section.id }} .otap-coll__grid {
+    grid-template-columns: repeat(2, 1fr); /* Fixed 2 columns for mobile collection */
+    gap: 40px 10px;
+  }
+  
+  /* Shrink cards for 2-col mobile view */
+  #otap-coll-{{ section.id }} .vs-card { padding-top: 35px; }
+  #otap-coll-{{ section.id }} .vs-card__shell { inset: 35px 0 0 0; border-radius: 12px; }
+  #otap-coll-{{ section.id }} .vs-card__img-wrap { margin: -35px auto 0; width: 85%; }
+  #otap-coll-{{ section.id }} .vs-card__body { padding: 12px 10px 16px; }
+  #otap-coll-{{ section.id }} .vs-card__name { font-size: var(--fs-ct-mob); padding-bottom: 10px;}
+  #otap-coll-{{ section.id }} .vs-card__vendor { font-size: 0.55rem; }
+  #otap-coll-{{ section.id }} .vs-card__badge { font-size: 0.6rem; padding: 2px 6px; }
+  #otap-coll-{{ section.id }} .vs-card__price { font-size: 1.1rem; }
+  
+  #otap-coll-{{ section.id }} .vs-card__atc {
+    padding: 6px 10px;
+    font-size: 0.65rem;
+  }
+  
+  #otap-coll-{{ section.id }} .vs-card__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  #otap-coll-{{ section.id }} .vs-card__atc { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #otap-coll-{{ section.id }} .otap-coll__ambient { animation: none; }
+}
+</style>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var sec = document.getElementById('otap-coll-{{ section.id }}');
+  if (!sec) return;
+
+  /* stagger delays based on row structure */
+  sec.querySelectorAll('[data-otap-delay]').forEach(function (el) {
+    el.style.setProperty('--otap-d', el.dataset.otapDelay);
+  });
+
+  /* ── Open header cart sidebar ── */
+  function openCartSidebar() {
+    var btn = document.getElementById('ah-cart-btn') || document.querySelector('.header__icon--cart');
+    if (btn) {
+      btn.click();
+      return;
+    }
+    document.dispatchEvent(new CustomEvent('cart:open'));
+    document.dispatchEvent(new CustomEvent('otap:cart:open'));
+  }
+
+  /* ── Refresh cart badge & sidebar data ── */
+  function refreshCart() {
+    document.dispatchEvent(new CustomEvent('cart:updated'));
+    document.dispatchEvent(new CustomEvent('cart:refresh'));
+  }
+
+  /* ── Main init ── */
+  function init() {
+
+    /* INTERSECTION OBSERVER — scroll animations */
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('otap-visible');
+        obs.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.05 });
+
+    sec.querySelectorAll('[data-otap-anim]').forEach(function (el) {
+      el.classList.remove('otap-visible');
+      io.observe(el);
+    });
+
+    /* ADD TO CART */
+    sec.querySelectorAll('.js-otap-atc').forEach(function (btn) {
+      // Prevent multiple listeners if re-initialized
+      btn.replaceWith(btn.cloneNode(true)); 
+    });
+
+    sec.querySelectorAll('.js-otap-atc').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var vid = btn.dataset.id;
+        if (!vid || btn.classList.contains('is-loading')) return;
+
+        btn.classList.add('is-loading');
+        btn.disabled = true;
+
+        fetch(window.Shopify.routes.root + 'cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            items: [{ id: parseInt(vid, 10), quantity: 1 }]
+          })
+        })
+        .then(function (r) {
+          if (!r.ok) throw new Error('add-to-cart failed');
+          return r.json();
+        })
+        .then(function () {
+          btn.classList.remove('is-loading');
+          btn.classList.add('is-added');
+
+          var label = btn.querySelector('.vs-card__atc-label');
+          var originalText = label ? label.textContent : '';
+          if (label) label.textContent = 'ADDED';
+
+          setTimeout(openCartSidebar, 160);
+          refreshCart();
+
+          setTimeout(function () {
+            btn.classList.remove('is-added');
+            btn.disabled = false;
+            if (label) label.textContent = originalText;
+          }, 2000);
+        })
+        .catch(function (err) {
+          console.error('[OTAP] cart error:', err);
+          btn.classList.remove('is-loading');
+          btn.disabled = false;
+        });
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "All Products",
+  "tag": "section",
+  "class": "otap-main-collection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Display Settings"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop Columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Button Text"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Add to Cart Label",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "text",
+      "id": "label_in_stock",
+      "label": "In Stock Badge",
+      "default": "IN STOCK"
+    },
+    {
+      "type": "text",
+      "id": "label_sold_out",
+      "label": "Sold Out Badge",
+      "default": "SOLD OUT"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Size",
+      "min": 30,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "label": "Card Title Size",
+      "min": 13,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Mobile Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "label": "Card Title Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#facc15"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "All Products",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

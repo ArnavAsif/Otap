@@ -1,0 +1,77 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "story_section_HqT8k7": {
+      "type": "story-section",
+      "blocks": {
+        "chapter_zEkdMX": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/A_hyper-realistic_cinematic_establishing_shot_202606241409.jpg",
+            "data_code": "FILE_01",
+            "title": "The Origin",
+            "text": "<p>System data corrupted. Recovered fragments indicate a highly advanced society merging anime aesthetics with tactical streetwear.</p>"
+          }
+        },
+        "chapter_mdtJbx": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/High-end_editorial_fashion_photography__a_202606241410.jpg",
+            "data_code": "FILE_02",
+            "title": "The Gear",
+            "text": "<p>System data corrupted. Recovered fragments indicate a highly advanced society merging anime aesthetics with tactical streetwear.</p>"
+          }
+        },
+        "chapter_DegADk": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/Macro_product_photography_of_a_202606241411.jpg",
+            "data_code": "FILE_03",
+            "title": "The Artifact",
+            "text": "<p>System data corrupted. Recovered fragments indicate a highly advanced society merging anime aesthetics with tactical streetwear.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter_zEkdMX",
+        "chapter_mdtJbx",
+        "chapter_DegADk"
+      ],
+      "name": "OTAP System Lore (Story)",
+      "settings": {
+        "eyebrow": "SYSTEM LOG // ORIGIN",
+        "heading": "THE GENESIS OF<br>BIJARE PLANET",
+        "subheading": "A classified manifest of factions, fashion, and cybernetic origins.",
+        "watermark_text": "ARCHIVES",
+        "btn_text": "ACCESS FULL ARCHIVE",
+        "btn_link": "",
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "color_accent": "#facc15",
+        "color_primary": "#ef4444",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "story_section_HqT8k7"
+  ]
+}

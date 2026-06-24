@@ -1,0 +1,551 @@
+{% comment %}
+  OTAP - Cinematic Lore Timeline
+  - Massive multi-part story section
+  - Zig-Zag Timeline with glowing nodes
+  - Parallax Images + Tech Corners
+  - Dynamic blocks for unlimited story chapters
+{% endcomment %}
+
+{%- style -%}
+  #otap-timeline-{{ section.id }} {
+    --bg-base: {{ section.settings.bg_color | default: '#050505' }};
+    --t-color: {{ section.settings.text_color | default: '#ffffff' }};
+    --accent: {{ section.settings.color_accent | default: '#facc15' }};
+    --primary: {{ section.settings.color_primary | default: '#ef4444' }};
+    background-color: var(--bg-base);
+    color: var(--t-color);
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-body-family, 'Segoe UI', sans-serif);
+  }
+
+  /* Grid & Watermark */
+  #otap-timeline-{{ section.id }} .otap-tl__grid {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.4;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  }
+  .otap-tl__watermark {
+    position: absolute;
+    top: 20%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18vw;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255,255,255,0.02);
+    z-index: 0;
+    pointer-events: none;
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+{%- endstyle -%}
+
+<section id="otap-timeline-{{ section.id }}" class="otap-timeline">
+  
+  <div class="otap-tl__grid" aria-hidden="true"></div>
+  <div class="otap-tl__watermark" aria-hidden="true">{{ section.settings.watermark_text | default: 'ARCHIVES' }}</div>
+
+  <div class="otap-tl__container">
+    
+    <!-- HEADER -->
+    <div class="otap-tl__header otap-anim">
+      <div class="otap-tl__sys-text">
+        <span class="blink-square"></span> {{ section.settings.eyebrow | default: 'DECRYPTING DATABANKS...' }}
+      </div>
+      <h2 class="otap-tl__main-title">{{ section.settings.heading | default: 'THE OTAP UNIVERSE' }}</h2>
+      <p class="otap-tl__sub">{{ section.settings.subheading | default: 'A classified manifest of factions, fashion, and cybernetic origins.' }}</p>
+    </div>
+
+    <!-- TIMELINE WRAPPER -->
+    <div class="otap-tl__wrapper">
+      <div class="otap-tl__center-line">
+        <div class="otap-tl__line-progress js-tl-progress"></div>
+      </div>
+
+      <!-- BLOCKS (CHAPTERS) -->
+      {%- for block in section.blocks -%}
+        {%- assign is_even = forloop.index | modulo: 2 -%}
+        
+        <div class="otap-tl__chapter {% if is_even == 0 %}is-right{% else %}is-left{% endif %} otap-anim" {{ block.shopify_attributes }}>
+          
+          <!-- Glowing Node on the line -->
+          <div class="otap-tl__node"></div>
+
+          <!-- Content Side -->
+          <div class="otap-tl__content-box">
+            <div class="otap-tl__data-code">// {{ block.settings.data_code | default: 'FILE_0X' }}</div>
+            <h3 class="otap-tl__chapter-title">{{ block.settings.title | default: 'CHAPTER TITLE' }}</h3>
+            <div class="otap-tl__chapter-desc rte">
+              {{ block.settings.text | default: '<p>System data corrupted. Recovered fragments indicate a highly advanced society merging anime aesthetics with tactical streetwear.</p>' }}
+            </div>
+          </div>
+
+          <!-- Image Side -->
+          <div class="otap-tl__image-box">
+            <div class="otap-tl__img-frame">
+              <!-- Tech Corners -->
+              <span class="tc-c tc-tl"></span><span class="tc-c tc-tr"></span>
+              <span class="tc-c tc-bl"></span><span class="tc-c tc-br"></span>
+              
+              <div class="otap-tl__img-inner">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 800 }}" 
+                       alt="{{ block.settings.title | escape }}" 
+                       class="otap-tl__img js-parallax-img"
+                       loading="lazy">
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'otap-tl__img placeholder' }}
+                {%- endif -%}
+              </div>
+              
+              <!-- HUD Overlay -->
+              <div class="otap-tl__hud-overlay">
+                <span>REC: {{ 'now' | date: "%Y%m%d" }}</span>
+                <span>SYS.OP // OK</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- CALL TO ACTION (OUTRO) -->
+    {%- if section.settings.btn_text != blank -%}
+      <div class="otap-tl__outro otap-anim">
+        <a href="{{ section.settings.btn_link }}" class="otap-btn-massive">
+          {{ section.settings.btn_text }}
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STYLES
+══════════════════════════════════════════ -->
+<style>
+  .otap-tl__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 4vw;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── HEADER ── */
+  .otap-tl__header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 100px;
+  }
+  .otap-tl__sys-text {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: monospace; font-size: 0.85rem; font-weight: 700;
+    color: var(--primary); letter-spacing: 0.2em; margin-bottom: 20px;
+  }
+  .blink-square {
+    width: 10px; height: 10px; background: var(--primary);
+    animation: otapBlink 1s infinite;
+  }
+  .otap-tl__main-title {
+    font-size: clamp(40px, 5vw, 70px); font-weight: 900;
+    text-transform: uppercase; line-height: 1; margin: 0 0 20px;
+    color: var(--t-color); text-shadow: 0 0 30px rgba(255,255,255,0.1);
+  }
+  .otap-tl__sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.6); line-height: 1.6;
+  }
+
+  /* ── TIMELINE WRAPPER ── */
+  .otap-tl__wrapper {
+    position: relative;
+    padding: 40px 0;
+  }
+  .otap-tl__center-line {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 2px; background: rgba(255,255,255,0.1);
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+  .otap-tl__line-progress {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 0%;
+    background: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+    transition: height 0.2s ease-out;
+  }
+
+  /* ── CHAPTER BLOCKS ── */
+  .otap-tl__chapter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 120px;
+    position: relative;
+    z-index: 2;
+  }
+  .otap-tl__chapter:last-child { margin-bottom: 0; }
+
+  /* Left vs Right Layout */
+  .otap-tl__chapter.is-left { flex-direction: row; }
+  .otap-tl__chapter.is-right { flex-direction: row-reverse; }
+
+  .otap-tl__content-box, .otap-tl__image-box {
+    width: 42%;
+  }
+
+  /* Nodes */
+  .otap-tl__node {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px; height: 16px;
+    background: var(--bg-base);
+    border: 3px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    z-index: 3;
+    transition: all 0.5s ease;
+  }
+  .otap-tl__chapter.is-active .otap-tl__node {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+  }
+
+  /* Content Styling */
+  .otap-tl__data-code {
+    font-family: monospace; font-size: 0.8rem; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.1em; margin-bottom: 15px;
+  }
+  .otap-tl__chapter-title {
+    font-size: clamp(28px, 3vw, 42px); font-weight: 900;
+    text-transform: uppercase; margin: 0 0 20px; line-height: 1.1; color: #fff;
+  }
+  .otap-tl__chapter-desc {
+    font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.7);
+  }
+  .otap-tl__chapter.is-right .otap-tl__content-box { text-align: right; }
+
+  /* Image Styling */
+  .otap-tl__img-frame {
+    position: relative;
+    padding: 15px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .otap-tl__img-inner {
+    position: relative;
+    width: 100%; aspect-ratio: 4/5;
+    overflow: hidden;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+  }
+  .otap-tl__img {
+    width: 100%; height: 120%; /* Extra height for parallax */
+    object-fit: cover;
+    display: block;
+    transform: translateY(0);
+    transition: transform 0.1s linear;
+  }
+  .otap-tl__img.placeholder { background: #111; height: 100%; }
+
+  /* Tech Corners */
+  .tc-c { position: absolute; width: 15px; height: 15px; border: 2px solid var(--accent); z-index: 5; }
+  .tc-tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .tc-tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .tc-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+  .tc-br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  /* Overlay HUD on image */
+  .otap-tl__hud-overlay {
+    position: absolute; bottom: 25px; right: 25px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    font-family: monospace; font-size: 0.65rem; color: #fff;
+    background: rgba(0,0,0,0.6); padding: 5px 10px; border-left: 2px solid var(--primary);
+  }
+
+  /* ── OUTRO BUTTON ── */
+  .otap-tl__outro {
+    margin-top: 100px;
+    display: flex; justify-content: center;
+  }
+  .otap-btn-massive {
+    display: inline-flex; align-items: center; justify-content: center; gap: 15px;
+    padding: 20px 50px; background: var(--primary); color: #fff;
+    font-size: 1.1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15em;
+    text-decoration: none; transition: all 0.3s ease;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+  }
+  .otap-btn-massive:hover {
+    background: var(--accent); color: #000;
+    transform: translateY(-5px); box-shadow: 0 15px 30px rgba(250,204,21,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes otapBlink { 0%, 100% {opacity: 1;} 50% {opacity: 0.2;} }
+
+  .otap-anim {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .otap-anim.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE (MOBILE) ── */
+  @media (max-width: 990px) {
+    .otap-tl__center-line { left: 20px; }
+    .otap-tl__chapter { flex-direction: column !important; align-items: flex-start; margin-bottom: 80px; padding-left: 50px; }
+    .otap-tl__content-box, .otap-tl__image-box { width: 100%; }
+    .otap-tl__chapter.is-right .otap-tl__content-box { text-align: left; }
+    .otap-tl__node { left: 20px; top: 0; transform: translate(-50%, 0); }
+    .otap-tl__content-box { margin-bottom: 30px; }
+    .otap-tl__main-title { font-size: 32px; }
+    .otap-tl__watermark { font-size: 25vw; top: 10%; }
+  }
+</style>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+(function() {
+  function otapTimelineInit() {
+    const section = document.getElementById('otap-timeline-{{ section.id }}');
+    if (!section) return;
+
+    // 1. Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.1 });
+
+    section.querySelectorAll('.otap-anim').forEach(el => observer.observe(el));
+
+    // 2. Center Line Progress & Node Glow Logic
+    const timelineLine = section.querySelector('.js-tl-progress');
+    const chapters = section.querySelectorAll('.otap-tl__chapter');
+
+    function updateTimeline() {
+      const sectionRect = section.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      
+      let progress = 0;
+      if (sectionRect.top < windowHeight / 2) {
+        const totalScroll = sectionRect.height;
+        const currentScroll = (windowHeight / 2) - sectionRect.top;
+        progress = (currentScroll / totalScroll) * 100;
+      }
+      
+      progress = Math.max(0, Math.min(progress, 100));
+      if (timelineLine) timelineLine.style.height = progress + '%';
+
+      chapters.forEach(chapter => {
+        const chapterRect = chapter.getBoundingClientRect();
+        if (chapterRect.top < windowHeight / 2 + 50) {
+          chapter.classList.add('is-active');
+        } else {
+          chapter.classList.remove('is-active');
+        }
+      });
+    }
+
+    // 3. Parallax Image Effect
+    const parallaxImgs = section.querySelectorAll('.js-parallax-img');
+    
+    function updateParallax() {
+      parallaxImgs.forEach(img => {
+        const rect = img.getBoundingClientRect();
+        const viewHeight = window.innerHeight;
+        
+        if (rect.top <= viewHeight && rect.bottom >= 0) {
+          const scrollPercent = (rect.top / viewHeight) - 0.5;
+          const yOffset = scrollPercent * -20;
+          img.style.transform = `translateY(${yOffset}px)`;
+        }
+      });
+    }
+
+    if (section._otapScrollHandler) {
+      window.removeEventListener('scroll', section._otapScrollHandler);
+    }
+    section._otapScrollHandler = function() {
+      requestAnimationFrame(() => {
+        updateTimeline();
+        updateParallax();
+      });
+    };
+    window.addEventListener('scroll', section._otapScrollHandler, { passive: true });
+
+    // Initial call
+    updateTimeline();
+    updateParallax();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', otapTimelineInit);
+  } else {
+    otapTimelineInit();
+  }
+
+  document.addEventListener('shopify:section:load', function(e) {
+    if (e.target.querySelector('#otap-timeline-{{ section.id }}')) {
+      otapTimelineInit();
+    }
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "OTAP Lore Timeline",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Intro Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (Terminal Text)",
+      "default": "DECRYPTING DATABANKS..."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "THE OTAP UNIVERSE"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "A classified manifest of factions, fashion, and cybernetic origins."
+    },
+    {
+      "type": "text",
+      "id": "watermark_text",
+      "label": "Background Watermark",
+      "default": "ARCHIVES"
+    },
+    {
+      "type": "header",
+      "content": "Outro Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "ENTER THE STORE"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Theme Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent (Yellow)",
+      "default": "#facc15"
+    },
+    {
+      "type": "color",
+      "id": "color_primary",
+      "label": "Primary (Red)",
+      "default": "#ef4444"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 50, "max": 200, "step": 5, "unit": "px",
+      "label": "Padding Top",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 50, "max": 200, "step": 5, "unit": "px",
+      "label": "Padding Bottom",
+      "default": 120
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Story Chapter",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Chapter Image",
+          "info": "Vertical images work best (4:5 ratio)"
+        },
+        {
+          "type": "text",
+          "id": "data_code",
+          "label": "Data Code / Year",
+          "default": "FILE_01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Chapter Title",
+          "default": "THE INCEPTION"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Chapter Text",
+          "default": "<p>System data corrupted. Recovered fragments indicate a highly advanced society merging anime aesthetics with tactical streetwear.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OTAP Lore Timeline",
+      "blocks": [
+        { "type": "chapter" },
+        { "type": "chapter" },
+        { "type": "chapter" }
+      ]
+    }
+  ]
+}
+{% endschema %}

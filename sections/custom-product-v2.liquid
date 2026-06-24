@@ -1,0 +1,1084 @@
+{% comment %}
+  New Arrivals — OTAP Card Style
+  - Same vs-card design
+  - Add to Cart → header ah-cart-btn opens sidebar
+  - Full theme editor controls
+  - Mobile responsive
+{% endcomment %}
+
+{%- liquid
+  assign eyebrow    = section.settings.eyebrow    | default: 'OTAP EXCLUSIVES'
+  assign heading    = section.settings.heading    | default: 'NEW ARRIVALS'
+  assign subheading = section.settings.subheading
+  assign collection = collections[section.settings.collection]
+  assign product_count     = section.settings.product_count     | default: 4
+  assign columns_desktop   = section.settings.columns_desktop   | default: 4
+  assign btn_text          = section.settings.btn_text          | default: 'ADD TO CART'
+  assign bg_color          = section.settings.bg_color
+  assign text_color        = section.settings.text_color
+  assign accent_color      = section.settings.accent_color
+-%}
+
+{%- style -%}
+#na2-{{ section.id }} {
+  --vs-bg:       {{ bg_color }};
+  --vs-text:     {{ text_color }};
+  --vs-accent:   {{ accent_color }};
+  --vs-cols:     {{ columns_desktop }};
+  --vs-cols-md:  {{ columns_desktop | at_most: 3 }};
+  --vs-cols-sm:  {{ columns_desktop | at_most: 2 }};
+  --fs-h-desk:   {{ section.settings.heading_size_desktop    | default: 56 }}px;
+  --fs-h-mob:    {{ section.settings.heading_size_mobile     | default: 36 }}px;
+  --fs-sub-desk: {{ section.settings.subheading_size_desktop | default: 16 }}px;
+  --fs-sub-mob:  {{ section.settings.subheading_size_mobile  | default: 14 }}px;
+  --fs-ct-desk:  {{ section.settings.card_title_size_desktop | default: 18 }}px;
+  --fs-ct-mob:   {{ section.settings.card_title_size_mobile  | default: 15 }}px;
+  --pt:          {{ section.settings.padding_top    | default: 80  }}px;
+  --pb:          {{ section.settings.padding_bottom | default: 100 }}px;
+}
+{%- endstyle -%}
+
+<!-- ══════════════════════════════════════════
+     SECTION
+══════════════════════════════════════════ -->
+<section id="na2-{{ section.id }}" class="na2">
+
+  <div class="na2__ambient na2__ambient--1" aria-hidden="true"></div>
+  <div class="na2__ambient na2__ambient--2" aria-hidden="true"></div>
+  <div class="na2__noise"                   aria-hidden="true"></div>
+
+  <div class="na2__container">
+
+    <!-- HEADER -->
+    <div class="na2__header na2-anim" data-na2-anim>
+      <div class="na2__eyebrow">
+        <span class="na2__line" aria-hidden="true"></span>
+        <span>{{ eyebrow }}</span>
+        <span class="na2__line" aria-hidden="true"></span>
+      </div>
+      <h2 class="na2__title">
+        {{ heading }}
+        <span class="na2__title-bar" aria-hidden="true"></span>
+      </h2>
+      {%- if subheading != blank -%}
+        <p class="na2__sub">{{ subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- GRID -->
+    <div class="na2__grid" id="na2-grid-{{ section.id }}">
+
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: product_count -%}
+          {%- assign idx = forloop.index0 -%}
+          {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+
+          <div class="vs-card na2-anim" data-na2-anim data-na2-delay="{{ idx }}">
+
+            <div class="vs-card__shell" aria-hidden="true">
+              <span class="vs-card__num">{{ num }}</span>
+              <span class="vs-card__corner vs-card__corner--tl"></span>
+              <span class="vs-card__corner vs-card__corner--tr"></span>
+              <span class="vs-card__corner vs-card__corner--bl"></span>
+              <span class="vs-card__corner vs-card__corner--br"></span>
+            </div>
+
+            <a href="{{ product.url }}" class="vs-card__img-wrap" tabindex="-1" aria-hidden="true">
+              {%- if product.featured_image != blank -%}
+                <img
+                  src="{{ product.featured_image | image_url: width: 480 }}"
+                  srcset="
+                    {{ product.featured_image | image_url: width: 320 }} 320w,
+                    {{ product.featured_image | image_url: width: 480 }} 480w,
+                    {{ product.featured_image | image_url: width: 640 }} 640w
+                  "
+                  sizes="(max-width:768px) 72vw, 25vw"
+                  alt="{{ product.title | escape }}"
+                  class="vs-card__img"
+                  loading="lazy"
+                  decoding="async"
+                  width="480"
+                  height="600"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'vs-card__img vs-card__img--ph' }}
+              {%- endif -%}
+            </a>
+
+            <div class="vs-card__body">
+              <div class="vs-card__meta">
+                <span class="vs-card__vendor">{{ product.vendor | default: 'OTAP' }}</span>
+                {%- if product.available -%}
+                  <span class="vs-card__badge">
+                    {{ section.settings.label_in_stock | default: 'IN STOCK' }}
+                  </span>
+                {%- else -%}
+                  <span class="vs-card__badge vs-card__badge--out">
+                    {{ section.settings.label_sold_out | default: 'SOLD OUT' }}
+                  </span>
+                {%- endif -%}
+              </div>
+
+              <a href="{{ product.url }}" class="vs-card__name-link">
+                <h3 class="vs-card__name">{{ product.title }}</h3>
+              </a>
+
+              <div class="vs-card__foot">
+                <span class="vs-card__price">
+                  {{ product.selected_or_first_available_variant.price | money }}
+                </span>
+
+                {%- if product.available -%}
+                  <button
+                    type="button"
+                    class="vs-card__atc js-na2-atc"
+                    data-id="{{ product.selected_or_first_available_variant.id }}"
+                    aria-label="Add {{ product.title | escape }} to cart"
+                  >
+                    <span class="vs-card__atc-label">{{ btn_text }}</span>
+                    <svg class="vs-card__atc-plus" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <line x1="12" y1="4" x2="12" y2="20"/>
+                      <line x1="4"  y1="12" x2="20" y2="12"/>
+                    </svg>
+                    <span class="vs-card__atc-spinner" aria-hidden="true"></span>
+                  </button>
+                {%- else -%}
+                  <button type="button" class="vs-card__atc vs-card__atc--out" disabled aria-disabled="true">
+                    {{ section.settings.label_sold_out | default: 'SOLD OUT' }}
+                  </button>
+                {%- endif -%}
+              </div>
+            </div>
+
+          </div>
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- for i in (1..product_count) -%}
+          <div class="vs-card na2-anim" data-na2-anim data-na2-delay="{{ forloop.index0 }}">
+            <div class="vs-card__shell" aria-hidden="true">
+              <span class="vs-card__num">0{{ i }}</span>
+              <span class="vs-card__corner vs-card__corner--tl"></span>
+              <span class="vs-card__corner vs-card__corner--tr"></span>
+              <span class="vs-card__corner vs-card__corner--bl"></span>
+              <span class="vs-card__corner vs-card__corner--br"></span>
+            </div>
+            <a href="#" class="vs-card__img-wrap" tabindex="-1" aria-hidden="true">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'vs-card__img vs-card__img--ph' }}
+            </a>
+            <div class="vs-card__body">
+              <div class="vs-card__meta">
+                <span class="vs-card__vendor">OTAP</span>
+                <span class="vs-card__badge">IN STOCK</span>
+              </div>
+              <h3 class="vs-card__name">Cybernetic Anime Collection</h3>
+              <div class="vs-card__foot">
+                <span class="vs-card__price">$120.00</span>
+                <button type="button" class="vs-card__atc">
+                  <span class="vs-card__atc-label">{{ btn_text }}</span>
+                  <svg class="vs-card__atc-plus" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <line x1="12" y1="4" x2="12" y2="20"/>
+                    <line x1="4"  y1="12" x2="20" y2="12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+
+    </div><!-- /grid -->
+
+    <!-- VIEW ALL -->
+    {%- if section.settings.show_view_all and section.settings.view_all_link != blank -%}
+      <div class="na2__view-all-wrap">
+        <a href="{{ section.settings.view_all_link }}" class="na2__view-all">
+          {{ section.settings.view_all_text | default: 'View All Products' }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STYLES  (scoped to section id)
+══════════════════════════════════════════ -->
+<style>
+/* ── SECTION ── */
+#na2-{{ section.id }} {
+  position: relative;
+  background: var(--vs-bg);
+  color: var(--vs-text);
+  padding: var(--pt) 0 var(--pb);
+  overflow: hidden;
+  font-family: var(--font-body-family, 'Segoe UI', sans-serif);
+}
+
+/* ── AMBIENT GLOW ── */
+#na2-{{ section.id }} .na2__ambient {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+#na2-{{ section.id }} .na2__ambient--1 {
+  top: -200px; left: -200px;
+  background: radial-gradient(circle, var(--vs-accent) 0%, transparent 65%);
+  opacity: 0.08;
+  animation: na2-drift-{{ section.id }} 18s ease-in-out infinite alternate;
+}
+
+#na2-{{ section.id }} .na2__ambient--2 {
+  bottom: -150px; right: -200px;
+  background: radial-gradient(circle, var(--vs-accent) 0%, transparent 65%);
+  opacity: 0.06;
+  animation: na2-drift-{{ section.id }} 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes na2-drift-{{ section.id }} {
+  from { transform: translate(0,0); }
+  to   { transform: translate(40px,30px); }
+}
+
+#na2-{{ section.id }} .na2__noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── CONTAINER ── */
+#na2-{{ section.id }} .na2__container {
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+
+/* ── HEADER ── */
+#na2-{{ section.id }} .na2__header {
+  text-align: center;
+  margin-bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#na2-{{ section.id }} .na2__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+#na2-{{ section.id }} .na2__line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--vs-accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+#na2-{{ section.id }} .na2__title {
+  font-size: var(--fs-h-desk);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 16px;
+  position: relative;
+  display: inline-block;
+}
+
+#na2-{{ section.id }} .na2__title-bar {
+  display: block;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 3px;
+  width: 0;
+  background: var(--vs-accent);
+  box-shadow: 0 0 12px var(--vs-accent);
+  border-radius: 2px;
+  transition: width 0.9s cubic-bezier(0.16,1,0.3,1) 0.2s;
+}
+
+#na2-{{ section.id }} .na2__header.na2-visible .na2__title-bar { width: 55%; }
+
+#na2-{{ section.id }} .na2__sub {
+  max-width: 600px;
+  font-size: var(--fs-sub-desk);
+  line-height: 1.65;
+  color: rgba(255,255,255,0.55);
+  margin: 14px 0 0;
+}
+
+/* ── SCROLL ANIM ── */
+#na2-{{ section.id }} .na2-anim {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
+              transform 0.65s cubic-bezier(0.16,1,0.3,1);
+  will-change: opacity, transform;
+}
+
+#na2-{{ section.id }} .na2-anim.na2-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#na2-{{ section.id }} .vs-card.na2-anim {
+  transition-delay: calc(var(--na2-d, 0) * 80ms);
+}
+
+/* ── GRID ── */
+#na2-{{ section.id }} .na2__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--vs-cols), 1fr);
+  gap: 80px 24px;
+  align-items: start;
+}
+
+/* ══════════════════════════════
+   CARD — identical to vs-card
+══════════════════════════════ */
+#na2-{{ section.id }} .vs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 56px;
+}
+
+/* Glass shell */
+#na2-{{ section.id }} .vs-card__shell {
+  position: absolute;
+  inset: 56px 0 0 0;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 24px;
+  overflow: hidden;
+  z-index: 0;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__shell {
+  border-color: rgba(255,255,255,0.18);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+}
+
+/* Number watermark */
+#na2-{{ section.id }} .vs-card__num {
+  position: absolute;
+  top: -10px; right: 8px;
+  font-size: clamp(4rem, 7vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255,255,255,0.025);
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.35s ease;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__num {
+  color: rgba(255,255,255,0.05);
+}
+
+/* Corners */
+#na2-{{ section.id }} .vs-card__corner {
+  position: absolute;
+  width: 14px; height: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  z-index: 1;
+  transition: border-color 0.35s ease;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__corner {
+  border-color: var(--vs-accent);
+}
+
+#na2-{{ section.id }} .vs-card__corner--tl { top:13px;    left:13px;  border-right:none; border-bottom:none; }
+#na2-{{ section.id }} .vs-card__corner--tr { top:13px;    right:13px; border-left:none;  border-bottom:none; }
+#na2-{{ section.id }} .vs-card__corner--bl { bottom:13px; left:13px;  border-right:none; border-top:none;    }
+#na2-{{ section.id }} .vs-card__corner--br { bottom:13px; right:13px; border-left:none;  border-top:none;    }
+
+/* Image */
+#na2-{{ section.id }} .vs-card__img-wrap {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 80%;
+  margin: -56px auto 0;
+  aspect-ratio: 4 / 5;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  will-change: transform;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__img-wrap {
+  transform: translateY(-16px) scale(1.05) rotate(2.5deg);
+}
+
+#na2-{{ section.id }} .vs-card__img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(0,0,0,0.55));
+  transition: filter 0.5s ease;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__img {
+  filter: drop-shadow(0 24px 32px rgba(0,0,0,0.75))
+          drop-shadow(0 0 16px rgba(255,255,255,0.07));
+}
+
+#na2-{{ section.id }} .vs-card__img--ph {
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+/* Body */
+#na2-{{ section.id }} .vs-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 20px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#na2-{{ section.id }} .vs-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#na2-{{ section.id }} .vs-card__vendor {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+#na2-{{ section.id }} .vs-card__badge {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vs-accent);
+  background: rgba(255,255,255,0.07);
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+#na2-{{ section.id }} .vs-card__badge--out {
+  color: #ff4444;
+  background: rgba(255,68,68,0.1);
+}
+
+#na2-{{ section.id }} .vs-card__name-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+#na2-{{ section.id }} .vs-card__name {
+  font-size: var(--fs-ct-desk);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  margin: 0 0 auto;
+  padding-bottom: 20px;
+  color: var(--vs-text);
+  transition: color 0.25s ease;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__name {
+  color: var(--vs-accent);
+}
+
+#na2-{{ section.id }} .vs-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+#na2-{{ section.id }} .vs-card__price {
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vs-text);
+}
+
+/* ATC Button */
+#na2-{{ section.id }} .vs-card__atc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 99px;
+  color: var(--vs-text);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: background 0.3s ease,
+              border-color 0.3s ease,
+              color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+#na2-{{ section.id }} .vs-card__atc:not(:disabled):hover,
+#na2-{{ section.id }} .vs-card:hover .vs-card__atc:not(:disabled) {
+  background: var(--vs-accent);
+  border-color: var(--vs-accent);
+  color: #000;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+
+#na2-{{ section.id }} .vs-card__atc-plus {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+#na2-{{ section.id }} .vs-card:hover .vs-card__atc:not(:disabled) .vs-card__atc-plus {
+  transform: rotate(90deg);
+}
+
+#na2-{{ section.id }} .vs-card__atc--out {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Loading state */
+#na2-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-label,
+#na2-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-plus {
+  opacity: 0;
+}
+
+#na2-{{ section.id }} .vs-card__atc-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#na2-{{ section.id }} .vs-card__atc-spinner::after {
+  content: '';
+  width: 14px; height: 14px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+
+#na2-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-spinner {
+  opacity: 1;
+}
+
+#na2-{{ section.id }} .vs-card__atc.is-loading .vs-card__atc-spinner::after {
+  animation: na2-spin-{{ section.id }} 0.7s linear infinite;
+}
+
+@keyframes na2-spin-{{ section.id }} { to { transform: rotate(360deg); } }
+
+/* Added success state */
+#na2-{{ section.id }} .vs-card__atc.is-added {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #000;
+}
+
+/* ── VIEW ALL ── */
+#na2-{{ section.id }} .na2__view-all-wrap {
+  text-align: center;
+  margin-top: 60px;
+}
+
+#na2-{{ section.id }} .na2__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 40px;
+  background: transparent;
+  color: var(--vs-text);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+#na2-{{ section.id }} .na2__view-all:hover {
+  border-color: var(--vs-accent);
+  color: var(--vs-accent);
+  background: rgba(250,204,21,0.06);
+}
+
+#na2-{{ section.id }} .na2__view-all svg {
+  width: 14px; height: 14px;
+  transition: transform 0.25s ease;
+}
+
+#na2-{{ section.id }} .na2__view-all:hover svg {
+  transform: translateX(4px);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1280px) {
+  #na2-{{ section.id }} .na2__grid {
+    grid-template-columns: repeat(var(--vs-cols-md), 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  #na2-{{ section.id }} .na2__grid {
+    grid-template-columns: repeat(var(--vs-cols-sm), 1fr);
+    gap: 64px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  #na2-{{ section.id }} {
+    padding: 60px 0 72px;
+  }
+  #na2-{{ section.id }} .na2__container {
+    padding: 0;
+  }
+  #na2-{{ section.id }} .na2__header {
+    padding: 0 20px;
+    margin-bottom: 48px;
+  }
+  #na2-{{ section.id }} .na2__title {
+    font-size: var(--fs-h-mob);
+  }
+  #na2-{{ section.id }} .na2__sub {
+    font-size: var(--fs-sub-mob);
+  }
+  #na2-{{ section.id }} .na2__grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 0 20px 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #na2-{{ section.id }} .na2__grid::-webkit-scrollbar { display: none; }
+  #na2-{{ section.id }} .vs-card {
+    flex: 0 0 78vw;
+    scroll-snap-align: center;
+    max-width: 320px;
+  }
+  #na2-{{ section.id }} .vs-card__name {
+    font-size: var(--fs-ct-mob);
+  }
+  #na2-{{ section.id }} .vs-card__atc {
+    padding: 7px 13px;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #na2-{{ section.id }} .na2__ambient { animation: none; }
+}
+</style>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var sec = document.getElementById('na2-{{ section.id }}');
+  if (!sec) return;
+
+  /* stagger delays */
+  sec.querySelectorAll('[data-na2-delay]').forEach(function (el) {
+    el.style.setProperty('--na2-d', el.dataset.na2Delay);
+  });
+
+  /* ── Open header cart sidebar ── */
+  function openCartSidebar() {
+    var btn = document.getElementById('ah-cart-btn');
+    if (btn) {
+      btn.click();
+      return;
+    }
+    document.dispatchEvent(new CustomEvent('cart:open'));
+    document.dispatchEvent(new CustomEvent('otap:cart:open'));
+  }
+
+  /* ── Refresh cart badge & sidebar data ── */
+  function refreshCart() {
+    document.dispatchEvent(new CustomEvent('cart:updated'));
+    document.dispatchEvent(new CustomEvent('cart:refresh'));
+  }
+
+  /* ── Main init ── */
+  function init() {
+
+    /* INTERSECTION OBSERVER — scroll animations */
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('na2-visible');
+        obs.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+
+    sec.querySelectorAll('[data-na2-anim]').forEach(function (el) {
+      el.classList.remove('na2-visible');
+      io.observe(el);
+    });
+
+    /* MOBILE SWIPE highlight */
+    var grid = sec.querySelector('.na2__grid');
+    if (grid && window.innerWidth <= 600) {
+      var cards = Array.from(grid.querySelectorAll('.vs-card'));
+      function highlight() {
+        var cx = grid.scrollLeft + grid.offsetWidth / 2;
+        cards.forEach(function (c) {
+          var cc = c.offsetLeft + c.offsetWidth / 2;
+          var active = Math.abs(cx - cc) < c.offsetWidth / 2;
+          c.style.opacity   = active ? '1' : '0.45';
+          c.style.transform = active ? 'scale(1)' : 'scale(0.94)';
+        });
+      }
+      grid.addEventListener('scroll', function () {
+        requestAnimationFrame(highlight);
+      }, { passive: true });
+      setTimeout(highlight, 120);
+    }
+
+    /* ADD TO CART — clone to clear old listeners */
+    sec.querySelectorAll('.js-na2-atc').forEach(function (btn) {
+      btn.replaceWith(btn.cloneNode(true));
+    });
+
+    sec.querySelectorAll('.js-na2-atc').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var vid = btn.dataset.id;
+        if (!vid || btn.classList.contains('is-loading')) return;
+
+        btn.classList.add('is-loading');
+        btn.disabled = true;
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            items: [{ id: parseInt(vid, 10), quantity: 1 }]
+          })
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error('add-to-cart failed');
+            return r.json();
+          })
+          .then(function () {
+            btn.classList.remove('is-loading');
+            btn.classList.add('is-added');
+
+            var label = btn.querySelector('.vs-card__atc-label');
+            var originalText = label ? label.textContent : '';
+            if (label) label.textContent = '✓ Added';
+
+            setTimeout(openCartSidebar, 160);
+            refreshCart();
+
+            setTimeout(function () {
+              btn.classList.remove('is-added');
+              btn.disabled = false;
+              if (label) label.textContent = originalText;
+            }, 2500);
+          })
+          .catch(function (err) {
+            console.error('[NA2] cart error:', err);
+            btn.classList.remove('is-loading');
+            btn.disabled = false;
+          });
+      });
+    });
+  }
+
+  /* ── Page load ── */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  /* ── Theme editor re-render ── */
+  if (window.Shopify && Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function (e) {
+      if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+        setTimeout(init, 50);
+      }
+    });
+    document.addEventListener('shopify:section:select', function (e) {
+      if (e.detail && e.detail.sectionId === '{{ section.id }}') {
+        sec.querySelectorAll('[data-na2-anim]').forEach(function (el) {
+          el.classList.add('na2-visible');
+        });
+      }
+    });
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "New Arrivals",
+  "tag": "section",
+  "class": "otap-new-arrivals",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "OTAP EXCLUSIVES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "text",
+      "id": "label_in_stock",
+      "label": "In Stock Label",
+      "default": "IN STOCK"
+    },
+    {
+      "type": "text",
+      "id": "label_sold_out",
+      "label": "Sold Out Label",
+      "default": "SOLD OUT"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "label": "Products to Show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop Columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "View All Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All Link"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Desktop Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading Size",
+      "min": 30,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_desktop",
+      "label": "Subheading Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "label": "Card Title Size",
+      "min": 13,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Mobile Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading Size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subheading_size_mobile",
+      "label": "Subheading Size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "label": "Card Title Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#facc15"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Arrivals",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

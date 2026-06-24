@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "custom_footer_VrqRWC": {
+      "type": "custom-footer",
+      "blocks": {
+        "about_9kNQ9W": {
+          "type": "about",
+          "settings": {
+            "title": "ABOUT OTAP",
+            "text": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe. Join the resistance.",
+            "show_socials": true
+          }
+        },
+        "link_list_dmY693": {
+          "type": "link_list",
+          "settings": {
+            "title": "QUICK LINKS",
+            "menu": "footer"
+          }
+        },
+        "link_list_w878Wt": {
+          "type": "link_list",
+          "settings": {
+            "title": "Policy",
+            "menu": "policy"
+          }
+        },
+        "contact_wnCYca": {
+          "type": "contact",
+          "settings": {
+            "title": "COMMUNICATIONS",
+            "email": "support@otap.com",
+            "phone": "+1 (800) 123-4567",
+            "address": "Sector 7, Neo-Tokyo District\nEarth, 2077"
+          }
+        }
+      },
+      "block_order": [
+        "about_9kNQ9W",
+        "link_list_dmY693",
+        "link_list_w878Wt",
+        "contact_wnCYca"
+      ],
+      "name": "OTAP Anime Footer",
+      "settings": {
+        "show_newsletter": true,
+        "nl_heading": "SUBSCRIBE TO OUR DATABANK",
+        "nl_text": "GET TRANSMISSIONS ON NEW DROPS AND EXCLUSIVES.",
+        "show_payment_icons": true,
+        "bg_color": "#050505",
+        "heading_color": "#ffffff",
+        "text_color": "#a3a3a3",
+        "accent_color": "#facc15"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "custom_footer_VrqRWC",
+    "footer"
+  ]
+}

@@ -1,0 +1,947 @@
+{% comment %}
+  OTAP Premium Community Gallery Section
+  - Adapted for Cyberpunk/Anime Aesthetic
+  - Drag-to-scroll on mobile
+  - Custom Dark Lightbox
+{% endcomment %}
+
+{% style %}
+/* ============================================================
+   OTAP Community Gallery — Styles
+   ============================================================ */
+
+.otap-gal *,
+.otap-gal *::before,
+.otap-gal *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.otap-gal {
+  --gal-bg:            {{ section.settings.section_bg }};
+  --gal-heading-color: {{ section.settings.heading_color }};
+  --gal-viewall-color: {{ section.settings.viewall_color }};
+  --gal-radius:        {{ section.settings.card_radius }}px;
+  --gal-gap:           {{ section.settings.card_gap }}px;
+  --gal-overlay:       {{ section.settings.overlay_color }};
+  --gal-heading-desk:  {{ section.settings.heading_size_desktop }}px;
+  --gal-heading-mob:   {{ section.settings.heading_size_mobile }}px;
+  --gal-transition:    .3s cubic-bezier(.25,.8,.25,1);
+
+  background: var(--gal-bg);
+  padding: {{ section.settings.pad_top }}px 0 {{ section.settings.pad_bottom }}px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ── Inner ── */
+.otap-gal__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* ── Header ── */
+.otap-gal__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 12px;
+}
+
+.otap-gal__heading {
+  font-size: var(--gal-heading-desk);
+  font-weight: 900;
+  color: var(--gal-heading-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.otap-gal__viewall {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gal-viewall-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: gap var(--gal-transition), color var(--gal-transition);
+}
+
+.otap-gal__viewall:hover { 
+  color: #fff; 
+  gap: 10px; 
+  text-shadow: 0 0 10px var(--gal-viewall-color);
+}
+
+.otap-gal__viewall svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--gal-transition);
+}
+
+/* ── Scroll container ── */
+.otap-gal__scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+@media(max-width: 764px){
+    .otap-gal__scroll {
+  overflow-x: auto;
+}
+}
+
+.otap-gal__scroll::-webkit-scrollbar { display: none; }
+.otap-gal__scroll.is-dragging { cursor: grabbing; }
+
+/* ── Grid ── */
+.otap-gal__grid {
+  display: grid;
+  grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
+  gap: var(--gal-gap);
+  list-style: none;
+  min-width: 0;
+}
+
+/* When fewer than minimum columns — force equal sizing */
+@media (min-width: 769px) {
+  .otap-gal__grid {
+    grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+  }
+}
+
+/* ── Card ── */
+.otap-gal__card {
+  position: relative;
+  border-radius: var(--gal-radius);
+  overflow: hidden;
+  display: block;
+  cursor: pointer;
+  flex-shrink: 0;
+  aspect-ratio: {{ section.settings.card_aspect }};
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.05);
+  text-decoration: none;
+  transition: border-color var(--gal-transition), transform var(--gal-transition);
+}
+
+.otap-gal__card:hover {
+  border-color: var(--gal-viewall-color);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8), 0 0 15px rgba(250, 204, 21, 0.15);
+}
+
+/* Shimmer while loading (Dark theme) */
+.otap-gal__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #111 25%, #222 50%, #111 75%);
+  background-size: 200% 100%;
+  animation: otap-gal-shimmer 1.5s infinite;
+  z-index: 0;
+  border-radius: var(--gal-radius);
+}
+
+.otap-gal__card.img-loaded::before { display: none; }
+
+@keyframes otap-gal-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Image ── */
+.otap-gal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(.25,.8,.25,1), filter 0.6s ease;
+  border-radius: var(--gal-radius);
+}
+
+.otap-gal__card:hover .otap-gal__img {
+  transform: scale(1.08);
+  filter: brightness(0.8);
+}
+
+/* ── Hover overlay ── */
+.otap-gal__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--gal-overlay);
+  opacity: 0;
+  transition: opacity var(--gal-transition);
+  z-index: 2;
+  border-radius: var(--gal-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tech Scanline effect on overlay */
+.otap-gal__overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px);
+  opacity: 0.5;
+}
+
+.otap-gal__card:hover .otap-gal__overlay {
+  opacity: 1;
+}
+
+/* ── Overlay Cyber Icon ── */
+.otap-gal__overlay-icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gal-viewall-color);
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(.5) rotate(-45deg);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(.25,.8,.25,1), opacity 0.4s ease;
+}
+
+.otap-gal__card:hover .otap-gal__overlay-icon {
+  transform: scale(1) rotate(0);
+  opacity: 1;
+}
+
+.otap-gal__overlay-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--gal-viewall-color);
+}
+
+/* ── Caption ── */
+.otap-gal__caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 16px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--gal-transition), transform var(--gal-transition);
+  border-radius: 0 0 var(--gal-radius) var(--gal-radius);
+}
+
+.otap-gal__card:hover .otap-gal__caption { 
+  opacity: 1; 
+  transform: translateY(0);
+}
+
+.otap-gal__caption-text {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* ── Lightbox (Dark Tech UI) ── */
+.otap-gal__lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  padding: 20px;
+}
+
+.otap-gal__lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.otap-gal__lightbox-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otap-gal__lightbox-img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 4px; /* Sharper corners for tech look */
+  border: 1px solid rgba(255,255,255,0.1);
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+  transform: scale(.95);
+  transition: transform .4s cubic-bezier(.25,.8,.25,1);
+}
+
+.otap-gal__lightbox.is-open .otap-gal__lightbox-img {
+  transform: scale(1);
+}
+
+/* Lightbox Buttons */
+.otap-gal__lightbox-close,
+.otap-gal__lightbox-prev,
+.otap-gal__lightbox-next {
+  position: fixed;
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  transition: all var(--gal-transition);
+  z-index: 100000;
+}
+
+.otap-gal__lightbox-close {
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+}
+
+.otap-gal__lightbox-prev,
+.otap-gal__lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+}
+
+.otap-gal__lightbox-prev { left: 24px; }
+.otap-gal__lightbox-next { right: 24px; }
+
+.otap-gal__lightbox-close:hover,
+.otap-gal__lightbox-prev:hover,
+.otap-gal__lightbox-next:hover { 
+  background: var(--gal-viewall-color); 
+  border-color: var(--gal-viewall-color);
+  color: #000;
+}
+
+.otap-gal__lightbox-close svg,
+.otap-gal__lightbox-prev svg,
+.otap-gal__lightbox-next svg { 
+  width: 20px; 
+  height: 20px; 
+}
+
+.otap-gal__lightbox-caption {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gal-viewall-color);
+  background: rgba(0,0,0,0.8);
+  padding: 6px 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 100000;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+  .otap-gal__inner { padding: 0 20px; }
+  .otap-gal__grid {
+    grid-template-columns: repeat({{ section.settings.columns_tablet }}, minmax(200px, 1fr));
+    width: max-content;
+    min-width: 100%;
+  }
+  .otap-gal__scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -20px;
+    padding: 0 20px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .otap-gal__inner { padding: 0 16px; }
+  .otap-gal__heading { font-size: var(--gal-heading-mob); }
+  .otap-gal__scroll {
+    margin: 0 -16px;
+    padding: 0 16px 15px;
+  }
+  .otap-gal__grid {
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, 220px);
+    gap: 12px;
+  }
+  .otap-gal__lightbox-prev,
+  .otap-gal__lightbox-next { display: none; } /* Hide arrows on touch, user can swipe */
+}
+
+@media (max-width: 480px) {
+  .otap-gal__grid { grid-template-columns: repeat({{ section.settings.columns_mobile }}, 180px); gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otap-gal__img, .otap-gal__overlay, .otap-gal__lightbox, .otap-gal__lightbox-img { transition: none !important; }
+  .otap-gal__card::before { animation: none !important; }
+}
+{% endstyle %}
+
+{%- liquid
+  assign show_lightbox  = section.settings.enable_lightbox
+  assign show_captions  = section.settings.show_captions
+  assign viewall_label  = section.settings.viewall_label | default: 'VIEW FULL ARCHIVE'
+-%}
+
+<section class="otap-gal" id="OtapGallery-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="otap-gal__inner">
+
+    {%- comment -%} Header {%- endcomment -%}
+    <div class="otap-gal__header">
+      <h2 class="otap-gal__heading">{{ section.settings.section_title }}</h2>
+      {%- if section.settings.show_viewall and section.settings.viewall_url != blank -%}
+        <a href="{{ section.settings.viewall_url }}" class="otap-gal__viewall">
+          {{ viewall_label }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Gallery Grid {%- endcomment -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="otap-gal__scroll" id="OtapGalScroll-{{ section.id }}">
+        <ul class="otap-gal__grid" role="list" id="OtapGalGrid-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'image' -%}
+              {%- liquid
+                assign img      = block.settings.image
+                assign caption  = block.settings.caption
+                assign link_url = block.settings.link_url
+                assign index    = forloop.index0
+              -%}
+              <li
+                class="otap-gal__card"
+                data-index="{{ index }}"
+                {% if show_lightbox %}
+                  data-lightbox="true"
+                  data-src="{{ img | img_url: '1600x' }}"
+                  data-caption="{{ caption | escape }}"
+                  tabindex="0"
+                  role="button"
+                  aria-label="View image{% if caption != blank %}: {{ caption | escape }}{% endif %}"
+                {% elsif link_url != blank %}
+                  onclick="window.location.href='{{ link_url }}'"
+                  role="link"
+                  aria-label="{{ caption | default: 'Gallery image' | escape }}"
+                {% endif %}
+                {{ block.shopify_attributes }}
+              >
+                {%- if img != blank -%}
+                  <img
+                    class="otap-gal__img"
+                    src="{{ img | img_url: '600x' }}"
+                    alt="{{ img.alt | default: caption | default: 'Gallery image' | escape }}"
+                    loading="lazy"
+                    width="{{ img.width }}"
+                    height="{{ img.height }}"
+                  >
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'otap-gal__img' }}
+                {%- endif -%}
+
+                {%- if show_lightbox or link_url != blank -%}
+                  <div class="otap-gal__overlay" aria-hidden="true">
+                    <div class="otap-gal__overlay-icon">
+                      {%- if show_lightbox -%}
+                        <!-- Zoom Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="8"></circle>
+                          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                          <line x1="11" y1="8" x2="11" y2="14"></line>
+                          <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
+                      {%- else -%}
+                        <!-- Link Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                          <polyline points="15 3 21 3 21 9"/>
+                          <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+
+                {%- if show_captions and caption != blank -%}
+                  <div class="otap-gal__caption" aria-hidden="true">
+                    <span class="otap-gal__caption-text">{{ caption }}</span>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+    {%- else -%}
+      {%- comment -%} Empty state — placeholder images {%- endcomment -%}
+      <div class="otap-gal__scroll">
+        <ul class="otap-gal__grid" role="list">
+          {%- for i in (1..6) -%}
+            <li class="otap-gal__card img-loaded">
+              {{ 'collection-' | append: i | placeholder_svg_tag: 'otap-gal__img' }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{%- comment -%} Lightbox {%- endcomment -%}
+{%- if section.settings.enable_lightbox -%}
+<div class="otap-gal__lightbox" id="OtapLightbox-{{ section.id }}" aria-modal="true" role="dialog" aria-label="Image viewer">
+  <button class="otap-gal__lightbox-close" id="OtapLbClose-{{ section.id }}" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M18 6L6 18M6 6l12 12"/>
+    </svg>
+  </button>
+  <button class="otap-gal__lightbox-prev" id="OtapLbPrev-{{ section.id }}" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+  <div class="otap-gal__lightbox-inner">
+    <img class="otap-gal__lightbox-img" id="OtapLbImg-{{ section.id }}" src="" alt="">
+  </div>
+  <button class="otap-gal__lightbox-next" id="OtapLbNext-{{ section.id }}" aria-label="Next image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </button>
+  <span class="otap-gal__lightbox-caption" id="OtapLbCaption-{{ section.id }}"></span>
+</div>
+{%- endif -%}
+
+<script>
+(function () {
+  'use strict';
+
+  var sectionId  = '{{ section.id }}';
+  var sectionEl  = document.getElementById('OtapGallery-' + sectionId);
+  var scrollEl   = document.getElementById('OtapGalScroll-' + sectionId);
+  if (!sectionEl) return;
+
+  /* ── Image loaded → remove shimmer ── */
+  sectionEl.querySelectorAll('.otap-gal__img').forEach(function (img) {
+    var card = img.closest('.otap-gal__card');
+    if (!card) return;
+    if (img.complete) {
+      card.classList.add('img-loaded');
+    } else {
+      img.addEventListener('load',  function () { card.classList.add('img-loaded'); });
+      img.addEventListener('error', function () { card.classList.add('img-loaded'); });
+    }
+  });
+
+  /* ── Drag-to-scroll ── */
+  if (scrollEl) {
+    var isDragging = false, startX, scrollLeft;
+
+    scrollEl.addEventListener('mousedown', function (e) {
+      isDragging = true;
+      scrollEl.classList.add('is-dragging');
+      startX     = e.pageX - scrollEl.offsetLeft;
+      scrollLeft = scrollEl.scrollLeft;
+    });
+
+    scrollEl.addEventListener('mouseleave', function () {
+      isDragging = false;
+      scrollEl.classList.remove('is-dragging');
+    });
+
+    scrollEl.addEventListener('mouseup', function () {
+      isDragging = false;
+      scrollEl.classList.remove('is-dragging');
+    });
+
+    scrollEl.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      var x    = e.pageX - scrollEl.offsetLeft;
+      var walk = (x - startX) * 1.4;
+      scrollEl.scrollLeft = scrollLeft - walk;
+    });
+  }
+
+  /* ── Lightbox ── */
+  var lightboxEnabled = {{ section.settings.enable_lightbox | json }};
+  if (!lightboxEnabled) return;
+
+  var lightbox   = document.getElementById('OtapLightbox-' + sectionId);
+  var lbImg      = document.getElementById('OtapLbImg-' + sectionId);
+  var lbClose    = document.getElementById('OtapLbClose-' + sectionId);
+  var lbPrev     = document.getElementById('OtapLbPrev-' + sectionId);
+  var lbNext     = document.getElementById('OtapLbNext-' + sectionId);
+  var lbCaption  = document.getElementById('OtapLbCaption-' + sectionId);
+  if (!lightbox || !lbImg) return;
+
+  /* Collect all lightbox cards */
+  var cards = Array.from(sectionEl.querySelectorAll('.otap-gal__card[data-lightbox="true"]'));
+  var currentIndex = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    var card = cards[currentIndex];
+    if (!card) return;
+    lbImg.src = card.dataset.src || '';
+    lbImg.alt = card.dataset.caption || '';
+    if (lbCaption) {
+      lbCaption.textContent = card.dataset.caption
+        ? '[' + (currentIndex + 1) + '/' + cards.length + '] ' + card.dataset.caption
+        : '[' + (currentIndex + 1) + '/' + cards.length + ']';
+    }
+    lightbox.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    lbClose && lbClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  function showPrev() {
+    currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+    openLightbox(currentIndex);
+  }
+
+  function showNext() {
+    currentIndex = (currentIndex + 1) % cards.length;
+    openLightbox(currentIndex);
+  }
+
+  /* Card click */
+  sectionEl.addEventListener('click', function (e) {
+    var card = e.target.closest('.otap-gal__card[data-lightbox="true"]');
+    if (!card) return;
+    e.preventDefault();
+    var index = parseInt(card.dataset.index, 10);
+    openLightbox(index);
+  });
+
+  /* Keyboard open */
+  sectionEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.otap-gal__card[data-lightbox="true"]');
+    if (!card) return;
+    e.preventDefault();
+    openLightbox(parseInt(card.dataset.index, 10));
+  });
+
+  /* Controls */
+  lbClose && lbClose.addEventListener('click', closeLightbox);
+  lbPrev  && lbPrev.addEventListener('click', showPrev);
+  lbNext  && lbNext.addEventListener('click', showNext);
+
+  /* Click backdrop to close */
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  /* Keyboard nav */
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  showPrev();
+    if (e.key === 'ArrowRight') showNext();
+  });
+
+  /* Touch swipe */
+  var touchStartX = 0;
+  lightbox.addEventListener('touchstart', function (e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  lightbox.addEventListener('touchend', function (e) {
+    var diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) {
+      diff > 0 ? showNext() : showPrev();
+    }
+  }, { passive: true });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "OTAP Collector Gallery",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Gallery Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption (optional)",
+          "default": "Exclusive Setup"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL (if lightbox disabled)"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "📝 Section Content"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section heading",
+      "default": "COLLECTOR ARCHIVES"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_viewall",
+      "label": "Show View All link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "viewall_label",
+      "label": "View All label",
+      "default": "VIEW FULL ARCHIVE"
+    },
+    {
+      "type": "url",
+      "id": "viewall_url",
+      "label": "View All URL"
+    },
+    {
+      "type": "header",
+      "content": "📱 Grid Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns — Desktop",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns — Tablet",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Cards visible — Mobile",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between images",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "card_aspect",
+      "label": "Image aspect ratio",
+      "options": [
+        { "value": "1/1",  "label": "1:1 Square" },
+        { "value": "4/3",  "label": "4:3 Landscape" },
+        { "value": "3/4",  "label": "3:4 Portrait" },
+        { "value": "16/9", "label": "16:9 Wide" },
+        { "value": "3/2",  "label": "3:2" }
+      ],
+      "default": "4/3"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Image border radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "✨ Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_lightbox",
+      "label": "Enable lightbox (click to enlarge)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_captions",
+      "label": "Show caption on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "📏 Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "🅰️ Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading — Desktop",
+      "min": 14,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading — Mobile",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "🎨 Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "viewall_color",
+      "label": "Accent / View All color",
+      "default": "#facc15"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Hover overlay color",
+      "default": "rgba(0, 0, 0, 0.4)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "OTAP Collector Gallery",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

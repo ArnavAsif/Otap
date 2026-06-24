@@ -1,0 +1,111 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "community_page_dhMa4y": {
+      "type": "community-page",
+      "blocks": {
+        "member_waJWyX": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/different_person_with_different_dress_202606241448.jpg",
+            "image_mobile": "shopify://shop_images/just_fix_the_aspect_ratio_202606241505.jpg",
+            "username": "OP_R3APER",
+            "location": "SECTOR-7",
+            "text": "The detail on these mecha figures is unreal. Otap universe is the future of streetwear."
+          }
+        },
+        "member_FcpGB8": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/High-end_editorial_fashion_photography__a_202606241410.jpg",
+            "image_mobile": "shopify://shop_images/just_fix_the_aspect_ratio_202606241506.jpg",
+            "username": "OP_R3APER",
+            "location": "SECTOR-7",
+            "text": "The detail on these mecha figures is unreal. Otap universe is the future of streetwear."
+          }
+        },
+        "member_D6iKCt": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/different_person_with_different_dress_202606241448_2.jpg",
+            "image_mobile": "shopify://shop_images/just_fix_the_aspect_ratio_202606241502.jpg",
+            "username": "OP_R3APER",
+            "location": "SECTOR-7",
+            "text": "The detail on these mecha figures is unreal. Otap universe is the future of streetwear."
+          }
+        },
+        "member_JbrVzA": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/different_person_with_different_dress_202606241448_3.jpg",
+            "image_mobile": "shopify://shop_images/just_fix_the_aspect_ratio_202606241501.jpg",
+            "username": "OP_R3APER",
+            "location": "SECTOR-7",
+            "text": "The detail on these mecha figures is unreal. Otap universe is the future of streetwear."
+          }
+        },
+        "member_77WCHV": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/different_person_with_different_dress_202606241448_1.jpg",
+            "image_mobile": "shopify://shop_images/just_fix_the_aspect_ratio_202606241503.jpg",
+            "username": "OP_R3APER",
+            "location": "SECTOR-7",
+            "text": "The detail on these mecha figures is unreal. Otap universe is the future of streetwear."
+          }
+        },
+        "member_wmizXb": {
+          "type": "member",
+          "settings": {
+            "image": "shopify://shop_images/different_person_with_different_dress_202606241448_4.jpg",
+            "image_mobile": "shopify://shop_images/just_fix_the_aspect_ratio_202606241457.jpg",
+            "username": "OP_R3APER",
+            "location": "SECTOR-7",
+            "text": "The detail on these mecha figures is unreal. Otap universe is the future of streetwear."
+          }
+        }
+      },
+      "block_order": [
+        "member_waJWyX",
+        "member_FcpGB8",
+        "member_D6iKCt",
+        "member_JbrVzA",
+        "member_77WCHV",
+        "member_wmizXb"
+      ],
+      "name": "OTAP Global Network",
+      "settings": {
+        "heading": "GLOBAL NETWORK",
+        "subheading": "Join the faction. Connect with collectors, cyber-runners, and anime enthusiasts worldwide.",
+        "btn_text": "JOIN THE SYNDICATE [DISCORD]",
+        "btn_link": "",
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "color_accent": "#facc15",
+        "color_primary": "#ef4444",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "community_page_dhMa4y"
+  ]
+}

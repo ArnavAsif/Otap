@@ -1,0 +1,566 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "custom_hero_Xdcfyq": {
+      "type": "custom-hero",
+      "blocks": {
+        "thumbnail_7X3QmX": {
+          "type": "thumbnail",
+          "settings": {
+            "image": "shopify://shop_images/remove_the_background_2K_202606231253_980cc538-08c6-4357-b52d-65b30461e8ac.png",
+            "char_image": "shopify://shop_images/remove_the_background_2K_202606231253.png",
+            "bg_image": "shopify://shop_images/in_this_width_2K_202606231412.jpg",
+            "bg_image_mobile": "shopify://shop_images/now_with_this_width_2K_202606231431.jpg",
+            "card_image": "shopify://shop_images/Girl_with_different_pose_202606231407.jpg",
+            "color_slide_bg1": "#cc1111",
+            "color_slide_bg2": "#7f1d1d",
+            "color_btn_primary": "#ef4444",
+            "color_accent": "#facc15",
+            "slide_badge": "",
+            "slide_title": "",
+            "slide_accent": "",
+            "slide_desc": "",
+            "slide_card_subtitle": "",
+            "slide_card_title": "",
+            "slide_card_btn_text": "",
+            "slide_card_btn_link": ""
+          }
+        },
+        "thumbnail_eAJgcb": {
+          "type": "thumbnail",
+          "settings": {
+            "image": "shopify://shop_images/make_it_transparent_background_2K_202606231152_4f22feba-9341-4c8b-84ba-f1080c1324dd.png",
+            "char_image": "shopify://shop_images/make_it_transparent_background_2K_202606231152.png",
+            "bg_image": "shopify://shop_images/just_need_the_background_img_202606231213.jpg",
+            "card_image": "shopify://shop_images/make_it_a_banner_img_202606231034_1.jpg",
+            "color_slide_bg1": "#cc1111",
+            "color_slide_bg2": "#7f1d1d",
+            "color_btn_primary": "#ef4444",
+            "color_accent": "#facc15",
+            "slide_badge": "",
+            "slide_title": "",
+            "slide_accent": "",
+            "slide_desc": "",
+            "slide_card_subtitle": "",
+            "slide_card_title": "",
+            "slide_card_btn_text": "",
+            "slide_card_btn_link": ""
+          }
+        },
+        "thumbnail_38PDbx": {
+          "type": "thumbnail",
+          "settings": {
+            "image": "shopify://shop_images/just_remove_the_background_2K_202606231251_ae442e30-2909-412f-b2b5-8910debcd481.png",
+            "char_image": "shopify://shop_images/just_remove_the_background_2K_202606231251.png",
+            "bg_image": "shopify://shop_images/give_me_the_background_only_202606231437.jpg",
+            "card_image": "shopify://shop_images/dont_change_anything_2K_202606231440.jpg",
+            "color_slide_bg1": "#cc1111",
+            "color_slide_bg2": "#7f1d1d",
+            "color_btn_primary": "#ef4444",
+            "color_accent": "#facc15",
+            "slide_badge": "",
+            "slide_title": "",
+            "slide_accent": "",
+            "slide_desc": "",
+            "slide_card_subtitle": "",
+            "slide_card_title": "",
+            "slide_card_btn_text": "",
+            "slide_card_btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "thumbnail_7X3QmX",
+        "thumbnail_eAJgcb",
+        "thumbnail_38PDbx"
+      ],
+      "name": "Anime Editorial Hero",
+      "settings": {
+        "enable_autoplay": true,
+        "autoplay_interval": 10,
+        "badge_text": "アニメの世界にようこそ",
+        "heading": "ENTER\nTHE UNIVERSE",
+        "accent_text": "BIJARE PLANET",
+        "description": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe.",
+        "watermark": "OTAP",
+        "btn_primary_text": "Explore Collection",
+        "btn_primary_link": "shopify://collections",
+        "btn_secondary_text": "Watch Trailer",
+        "btn_secondary_link": "",
+        "card_subtitle": "NEW DROP",
+        "card_title": "CYBER COLLECTION",
+        "card_image": "shopify://shop_images/Girl_with_different_pose_202606231407.jpg",
+        "card_btn_text": "SHOP NOW",
+        "card_btn_link": "",
+        "color_bg_1": "#cc1111",
+        "color_bg_2": "#7f1d1d",
+        "color_heading": "#ffffff",
+        "color_desc": "#e5e7eb",
+        "color_badge_bg": "#facc15",
+        "color_badge_text": "#000000",
+        "color_btn_primary": "#ef4444",
+        "color_accent": "#facc15",
+        "color_watermark": "#ffffff",
+        "color_card_bg": "#ffffff",
+        "color_card_text": "#ffffff",
+        "fs_heading_desktop": 80,
+        "fs_heading_mobile": 50,
+        "fs_desc_desktop": 16,
+        "fs_desc_mobile": 14,
+        "fs_btn": 14,
+        "fs_watermark": 12,
+        "font_weight": "900",
+        "letter_spacing": 0,
+        "line_height": "1.4",
+        "desktop_height": 100,
+        "char_width_desktop": 100,
+        "char_width_mobile": 100,
+        "content_width": 38,
+        "card_width": 360
+      }
+    },
+    "custom_categories_p8xcDz": {
+      "type": "custom-categories",
+      "blocks": {
+        "category_KP4t3L": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/remove_the_apparel_and_under_202606231658.jpg",
+            "title": "APPAREL",
+            "subtitle": "アパレル",
+            "link": "shopify://collections/apparel",
+            "theme_color": "#ef4444"
+          }
+        },
+        "category_JWaeM3": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/remove_the_figures_and_under_202606231703.jpg",
+            "title": "Figures",
+            "subtitle": "アパレル",
+            "link": "shopify://collections/figures",
+            "theme_color": "#ef4444"
+          }
+        },
+        "category_cdA4zn": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/remove_the_posters_and_under_202606231701.jpg",
+            "title": "Posters",
+            "subtitle": "アパレル",
+            "link": "",
+            "theme_color": "#ef4444"
+          }
+        },
+        "category_LyQmGH": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/remove_the_accesories_and_under_202606231703.jpg",
+            "title": "Accessories",
+            "subtitle": "アパレル",
+            "link": "",
+            "theme_color": "#ef4444"
+          }
+        }
+      },
+      "block_order": [
+        "category_KP4t3L",
+        "category_JWaeM3",
+        "category_cdA4zn",
+        "category_LyQmGH"
+      ],
+      "name": "Anime Categories",
+      "settings": {
+        "heading": "EXPLORE CATEGORIES",
+        "view_all_text": "VIEW ALL",
+        "view_all_link": "",
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "custom_product_x3LEcF": {
+      "type": "custom-product",
+      "disabled": true,
+      "name": "OTAP Product Showcase",
+      "settings": {
+        "eyebrow": "OTAP EXCLUSIVES",
+        "heading": "NEW ARRIVALS",
+        "subheading": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe.",
+        "btn_text": "ADD TO CART",
+        "heading_size_desktop": 56,
+        "subheading_size_desktop": 16,
+        "card_title_size_desktop": 16,
+        "heading_size_mobile": 36,
+        "subheading_size_mobile": 14,
+        "card_title_size_mobile": 16,
+        "collection": "figures",
+        "product_count": 8,
+        "columns_desktop": 4,
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "accent_color": "#facc15"
+      }
+    },
+    "custom_product_v2_Gmwrgn": {
+      "type": "custom-product-v2",
+      "name": "New Arrivals",
+      "settings": {
+        "eyebrow": "OTAP Exclusives",
+        "heading": "Figures",
+        "subheading": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe.",
+        "btn_text": "Add to Cart",
+        "label_in_stock": "In Stock",
+        "label_sold_out": "Sold Out",
+        "collection": "figures",
+        "product_count": 8,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_text": "View All Products",
+        "view_all_link": "",
+        "padding_top": 80,
+        "padding_bottom": 100,
+        "heading_size_desktop": 56,
+        "subheading_size_desktop": 16,
+        "card_title_size_desktop": 18,
+        "heading_size_mobile": 36,
+        "subheading_size_mobile": 14,
+        "card_title_size_mobile": 15,
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "accent_color": "#facc15"
+      }
+    },
+    "custom_video_section_R4mJWw": {
+      "type": "custom-video-section",
+      "blocks": {
+        "media_pHQkPa": {
+          "type": "media",
+          "settings": {
+            "video": "shopify://files/videos/video (1).mp4",
+            "slide_title": "OTAP CINEMATIC UNIVERSE",
+            "tag_text": "PLAY TRAILER"
+          }
+        },
+        "media_aVhP7i": {
+          "type": "media",
+          "settings": {
+            "video": "shopify://files/videos/video.mp4",
+            "slide_title": "OTAP CINEMATIC UNIVERSE",
+            "tag_text": "PLAY TRAILER"
+          }
+        }
+      },
+      "block_order": [
+        "media_pHQkPa",
+        "media_aVhP7i"
+      ],
+      "name": "Cinematic Player",
+      "settings": {
+        "heading": "DISCOVER THE UNIVERSE",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 24,
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "accent_color": "#ef4444",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "custom_product_v2_pK8p8T": {
+      "type": "custom-product-v2",
+      "name": "New Arrivals",
+      "settings": {
+        "eyebrow": "OTAP Exclusives",
+        "heading": "Apparels",
+        "subheading": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe.",
+        "btn_text": "Add to Cart",
+        "label_in_stock": "In Stock",
+        "label_sold_out": "Sold Out",
+        "collection": "apparel",
+        "product_count": 4,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_text": "View All Products",
+        "view_all_link": "",
+        "padding_top": 80,
+        "padding_bottom": 100,
+        "heading_size_desktop": 56,
+        "subheading_size_desktop": 16,
+        "card_title_size_desktop": 18,
+        "heading_size_mobile": 36,
+        "subheading_size_mobile": 14,
+        "card_title_size_mobile": 15,
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "accent_color": "#facc15"
+      }
+    },
+    "count_down_QBCH3j": {
+      "type": "count-down",
+      "name": "Countdown Drop",
+      "settings": {
+        "eyebrow": "LIMITED EDITION DROP",
+        "heading": "GALAXY WARRIOR FIGURE",
+        "subheading": "LIMITED TO 200 UNITS WORLDWIDE",
+        "end_date": "12/31/2026 23:59:00",
+        "btn_text": "PRE ORDER NOW",
+        "btn_link": "",
+        "image": "shopify://shop_images/eikhane_emon_e_r_o_202606231619.png",
+        "bg_image_desktop": "shopify://shop_images/just_need_the_background_img_202606231213.jpg",
+        "bg_overlay_opacity": 30,
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 28,
+        "bg_color": "#050505",
+        "card_bg": "#0d1117",
+        "text_color": "#ffffff",
+        "accent_color": "#f59e0b",
+        "btn_color": "#dc2626",
+        "border_color_1": "#dc2626",
+        "border_color_2": "#f59e0b",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "world_map_TPP94Y": {
+      "type": "world-map",
+      "blocks": {
+        "location_RwNzCN": {
+          "type": "location",
+          "settings": {
+            "location_name": "Neo Tokyo",
+            "location_desc": "A heavily industrialized zone known for its underground cyber-markets and rebellious factions.",
+            "thumb_image": "shopify://shop_images/remove_the_background_2K_202606231253_980cc538-08c6-4357-b52d-65b30461e8ac.png",
+            "pin_top": 30,
+            "pin_left": 30,
+            "pan_x": 16,
+            "pan_y": 10,
+            "zoom_level": 1.1
+          }
+        },
+        "location_CEpwid": {
+          "type": "location",
+          "settings": {
+            "location_name": "Wastelands",
+            "location_desc": "A heavily industrialized zone known for its underground cyber-markets and rebellious factions.",
+            "thumb_image": "shopify://shop_images/make_it_more_hd_2K_202606231257_0269e761-19e8-496b-93a6-30732e4cd951.png",
+            "pin_top": 60,
+            "pin_left": 60,
+            "pan_x": -20,
+            "pan_y": -10,
+            "zoom_level": 1.3
+          }
+        },
+        "location_JpgfD6": {
+          "type": "location",
+          "settings": {
+            "location_name": "Sector 7 Slums",
+            "location_desc": "A heavily industrialized zone known for its underground cyber-markets and rebellious factions.",
+            "thumb_image": "shopify://shop_images/remove_the_background_2K_202606231610_dd181132-2adf-4ba3-be0c-c47e6c7c347e.png",
+            "pin_top": 50,
+            "pin_left": 50,
+            "pan_x": 0,
+            "pan_y": 0,
+            "zoom_level": 1.1
+          }
+        },
+        "location_zMFbWx": {
+          "type": "location",
+          "settings": {
+            "location_name": "Sector 7 Slums",
+            "location_desc": "A heavily industrialized zone known for its underground cyber-markets and rebellious factions.",
+            "thumb_image": "shopify://shop_images/just_remove_the_background_2K_202606231254_856693ba-5942-4b73-b652-5a84ed369648.png",
+            "pin_top": 50,
+            "pin_left": 50,
+            "pan_x": 22,
+            "pan_y": 10,
+            "zoom_level": 1.2
+          }
+        }
+      },
+      "block_order": [
+        "location_RwNzCN",
+        "location_CEpwid",
+        "location_JpgfD6",
+        "location_zMFbWx"
+      ],
+      "name": "Advanced Anime Map",
+      "settings": {
+        "heading": "EXPLORE THE UNIVERSE",
+        "description": "Initiate uplink to the global database. Discover unique locations, hidden stories, and exclusive drops across the interactive map.",
+        "btn_text": "ENTER REGION",
+        "btn_link": "",
+        "map_image": "shopify://shop_images/give_it_a_more_hdr_202606232006.jpg",
+        "bg_color": "#050505",
+        "card_bg": "#060b13",
+        "text_color": "#ffffff",
+        "accent_color": "#ef4444",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "community_highlight_7DYmf6": {
+      "type": "community-highlight",
+      "blocks": {
+        "image_bnfGtp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Stylish_anime_fans_gathering_inside_202606240942.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_zFY78k": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Futuristic_anime_convention_booth_for_202606240947.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_R33pkh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Premium_anime_merchandise_unboxing_experience__202606240950.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_h49U7B": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Futuristic_anime_convention_booth_for_202606240948.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_aV6eMb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Massive_premium_anime_figure_collection_202606240959.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_Qj6EyD": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Premium_anime_merchandise_unboxing_experience__202606240959.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_Czzfew": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_of_stylish_anime_enthusiasts_202606240953.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        },
+        "image_CQ7NUp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Luxury_anime-themed_gaming_room__ultrawide_202606240954.jpg",
+            "caption": "Exclusive Setup",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_bnfGtp",
+        "image_zFY78k",
+        "image_R33pkh",
+        "image_h49U7B",
+        "image_aV6eMb",
+        "image_Qj6EyD",
+        "image_Czzfew",
+        "image_CQ7NUp"
+      ],
+      "name": "OTAP Collector Gallery",
+      "settings": {
+        "section_title": "COLLECTOR ARCHIVES",
+        "show_viewall": true,
+        "viewall_label": "VIEW FULL ARCHIVE",
+        "viewall_url": "",
+        "columns_desktop": 4,
+        "columns_tablet": 4,
+        "columns_mobile": 4,
+        "card_gap": 16,
+        "card_aspect": "4/3",
+        "card_radius": 8,
+        "enable_lightbox": true,
+        "show_captions": true,
+        "pad_top": 60,
+        "pad_bottom": 60,
+        "heading_size_desktop": 32,
+        "heading_size_mobile": 24,
+        "section_bg": "#050505",
+        "heading_color": "#ffffff",
+        "viewall_color": "#facc15",
+        "overlay_color": "#00000066"
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "custom_hero_Xdcfyq",
+    "custom_categories_p8xcDz",
+    "custom_product_x3LEcF",
+    "custom_product_v2_Gmwrgn",
+    "custom_video_section_R4mJWw",
+    "custom_product_v2_pK8p8T",
+    "count_down_QBCH3j",
+    "world_map_TPP94Y",
+    "community_highlight_7DYmf6"
+  ]
+}

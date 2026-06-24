@@ -1,0 +1,882 @@
+{% comment %}
+  Premium Anime Editorial Hero Section - v3.2 (Autoplay Bug Fixed)
+  - Fixed: Flashing images during transitions (Added Z-index stacking)
+  - Fixed: Sudden swipe during vertical scrolling (Directional Swipe Lock)
+  - Fixed: Erratic Autoplay bug (Multiple overlapping intervals cleared properly)
+  - Added: Cinematic fade & scale effect for Character & Text
+{% endcomment %}
+
+{%- style -%}
+  .section-{{ section.id }} {
+    --hero-height-desktop: {{ section.settings.desktop_height }}vh;
+    --char-width-desktop: {{ section.settings.char_width_desktop }}%;
+    --char-width-mobile: {{ section.settings.char_width_mobile }}%;
+    --content-width: {{ section.settings.content_width }}%;
+    --card-width: {{ section.settings.card_width }}px;
+    --fs-heading-desktop: {{ section.settings.fs_heading_desktop }}px;
+    --fs-heading-mobile: {{ section.settings.fs_heading_mobile }}px;
+    --fs-desc-desktop: {{ section.settings.fs_desc_desktop }}px;
+    --fs-desc-mobile: {{ section.settings.fs_desc_mobile }}px;
+    --fs-btn: {{ section.settings.fs_btn }}px;
+    --fs-watermark: {{ section.settings.fs_watermark }}vw;
+    --font-weight: {{ section.settings.font_weight }};
+    --letter-spacing: {{ section.settings.letter_spacing }}px;
+    --line-height: {{ section.settings.line_height }};
+    --c-heading: {{ section.settings.color_heading }};
+    --c-desc: {{ section.settings.color_desc }};
+    --c-badge-bg: {{ section.settings.color_badge_bg }};
+    --c-badge-text: {{ section.settings.color_badge_text }};
+    --c-btn-primary: {{ section.settings.color_btn_primary }};
+    --c-watermark: {{ section.settings.color_watermark }};
+    --c-card-bg: {{ section.settings.color_card_bg | color_modify: 'alpha', 0.12 }};
+    --c-card-text: {{ section.settings.color_card_text }};
+    --c-accent: {{ section.settings.color_accent }};
+  }
+
+  /* ===== RESET & BASE ===== */
+  .otap-hero, .otap-hero * { box-sizing: border-box; }
+  .otap-hero { margin: 0; padding: 0; }
+
+  /* ===== HERO WRAPPER ===== */
+  .otap-hero {
+    position: relative;
+    width: 100%;
+    min-height: var(--hero-height-desktop);
+    overflow: hidden;
+    font-family: var(--font-body-family), 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+  }
+
+  /* ===== BACKGROUND LAYERS ===== */
+  .otap-hero__bg-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transition: background 0.6s ease;
+  }
+
+  .otap-hero__bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  /* SMOOTH FIX: Z-index stacking prevents crossfade flashing */
+  .otap-hero__bg-image-item {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .otap-hero__bg-image-item.is-active { opacity: 1; z-index: 2; }
+
+  .otap-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      rgba(180, 10, 10, 0.15) 0%,
+      rgba(0, 0, 0, 0.55) 60%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+    pointer-events: none;
+  }
+
+  .otap-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background-size: 80px 80px;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black 10%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 10%, transparent 75%);
+  }
+
+  .otap-hero__watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    font-size: var(--fs-watermark);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--c-watermark);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0.12;
+    letter-spacing: 0.04em;
+    user-select: none;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .otap-hero__container {
+    position: relative;
+    z-index: 10;
+    max-width: 1600px;
+    width: 95%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: var(--content-width) 1fr auto;
+    align-items: center;
+    gap: 30px;
+    min-height: var(--hero-height-desktop);
+    padding: 80px 0;
+  }
+
+  /* ===== LEFT: CONTENT ===== */
+  .otap-hero__content {
+    display: flex;
+    flex-direction: column;
+    z-index: 12;
+  }
+
+  /* TEXT ANIMATION FIX: Added smooth transform along with opacity */
+  .otap-hero__badge, .otap-hero__title, .otap-hero__accent, .otap-hero__desc, .otap-card__subtitle, .otap-card__title {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(0);
+  }
+
+  .otap-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--c-badge-bg);
+    color: var(--c-badge-text);
+    padding: 6px 18px;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    width: max-content;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+
+  .otap-hero__title {
+    font-size: var(--fs-heading-desktop);
+    color: var(--c-heading);
+    font-weight: var(--font-weight);
+    line-height: 1.02;
+    letter-spacing: var(--letter-spacing);
+    text-transform: uppercase;
+    margin: 0 0 12px 0;
+  }
+  .otap-hero__title br { content: ''; display: block; margin-top: 0.05em; }
+
+  .otap-hero__accent {
+    display: block;
+    font-size: calc(var(--fs-heading-desktop) * 0.38);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 18px;
+    color: var(--c-accent);
+    position: relative;
+    width: max-content;
+    text-shadow: 0 0 14px currentColor;
+  }
+
+  .otap-hero__accent::after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 0%;
+    background: currentColor;
+    border-radius: 2px;
+    margin-top: 6px;
+    transition: width 0.7s ease;
+    opacity: 0.7;
+  }
+  .otap-hero__accent.line-ready::after { width: 100%; }
+
+  .otap-hero__desc {
+    font-size: var(--fs-desc-desktop);
+    color: var(--c-desc);
+    max-width: 430px;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+    opacity: 0.85;
+  }
+
+  .otap-hero__actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .otap-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 30px;
+    font-size: var(--fs-btn);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .otap-btn--primary {
+    background: var(--c-btn-primary); color: #fff; border: none; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    transition: background 0.4s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .otap-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,0.4); filter: brightness(1.08); }
+  .otap-btn--primary:active { transform: translateY(0); }
+
+  .otap-btn--secondary { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
+  .otap-btn--secondary:hover { border-color: rgba(255,255,255,0.65); transform: translateY(-2px); }
+  .otap-btn svg { width: 16px; height: 16px; }
+
+  .otap-hero__thumbnails { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .otap-hero__thumb-btn {
+    width: 64px; height: 64px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.12);
+    overflow: hidden; cursor: pointer; background: rgba(255,255,255,0.05); padding: 0;
+    transition: border-color 0.25s ease, transform 0.25s ease; position: relative; flex-shrink: 0;
+  }
+  .otap-hero__thumb-btn img, .otap-hero__thumb-btn svg { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 6px; }
+  .otap-hero__thumb-btn.is-active { border-color: var(--c-btn-primary); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+  .otap-hero__thumb-btn:hover:not(.is-active) { border-color: rgba(255,255,255,0.4); transform: translateY(-3px); }
+  .otap-hero__thumb-btn.is-active::after {
+    content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 5px; height: 5px; border-radius: 50%; background: var(--c-btn-primary);
+  }
+
+  /* ===== CENTER: CHARACTER ===== */
+  .otap-hero__character-wrapper {
+    position: relative; display: flex; justify-content: center; align-items: flex-end;
+    height: 100%; z-index: 11; min-height: 420px;
+  }
+
+  /* SMOOTH FIX: Added slight slide/scale to characters to make transition feel cinematic */
+  .otap-hero__character-slot {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.96) translateY(20px);
+    width: var(--char-width-desktop);
+    max-height: 92vh;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.55));
+    opacity: 0;
+    pointer-events: none;
+    display: block;
+    z-index: 1;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .otap-hero__character-slot.is-active {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+    z-index: 2;
+  }
+
+  .otap-hero__char-placeholder {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: var(--char-width-desktop); max-height: 92vh; opacity: 0;
+  }
+
+  /* ===== RIGHT: GLASS CARD ===== */
+  .otap-hero__card-wrapper { display: flex; justify-content: flex-end; z-index: 13; }
+  .otap-hero__glass-card {
+    width: var(--card-width); background: var(--c-card-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 22px; box-shadow: 0 24px 50px rgba(0,0,0,0.45); transition: background 0.5s ease;
+  }
+
+  .otap-card__subtitle {
+    color: var(--c-btn-primary); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; display: block;
+  }
+  .otap-card__title {
+    color: var(--c-card-text); font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; text-transform: uppercase; line-height: 1.2;
+  }
+
+  .otap-hero__card-img-wrap {
+    position: relative; width: 100%; height: 190px; border-radius: 8px; overflow: hidden; margin-bottom: 16px; background: rgba(0,0,0,0.3);
+  }
+  
+  /* SMOOTH FIX: Z-index stacking for glass card images */
+  .otap-card__image-slot {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; z-index: 1; transition: opacity 0.6s ease;
+  }
+  .otap-card__image-slot.is-active { opacity: 1; z-index: 2; }
+
+  .otap-card__btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; text-align: center;
+    background: #eab308; color: #000; padding: 13px; font-weight: 800; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; border-radius: 4px; transition: background 0.2s ease;
+  }
+  .otap-card__btn:hover { background: #facc15; }
+
+  .otap-card__nav { display: flex; align-items: center; gap: 10px; margin-top: 14px; justify-content: flex-end; }
+  .otap-card__nav-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s;
+  }
+  .otap-card__nav-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+  .otap-card__nav-dots { display: flex; gap: 5px; align-items: center; }
+  .otap-card__nav-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: background 0.2s, transform 0.2s; border: none; padding: 0; }
+  .otap-card__nav-dot.is-active { background: #fff; transform: scale(1.3); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 990px) {
+    .otap-hero { align-items: flex-start; }
+    .otap-hero__container { grid-template-columns: 1fr; display: flex; flex-direction: column; gap: 0; padding: 90px 16px 50px; min-height: auto; }
+    .otap-hero__character-wrapper { order: 1; width: 100%; min-height: 0; height: auto; aspect-ratio: 4 / 5; max-height: 70vh; margin-bottom: 8px; align-items: center; }
+    
+    /* Center the translated character properly on mobile */
+    .otap-hero__character-slot { width: var(--char-width-mobile); max-height: 100%; bottom: auto; position: absolute; top: 50%; transform: translate(-50%, -50%) scale(0.96) translateY(20px); }
+    .otap-hero__character-slot.is-active { transform: translate(-50%, -50%) scale(1) translateY(0); }
+    .otap-hero__char-placeholder { width: var(--char-width-mobile); max-height: 100%; bottom: auto; position: absolute; top: 50%; transform: translate(-50%, -50%); }
+
+    .otap-hero__watermark { display: none; }
+    .otap-hero__content { order: 2; align-items: center; text-align: center; width: 100%; }
+    .otap-hero__title { font-size: var(--fs-heading-mobile); line-height: 1.05; }
+    .otap-hero__accent { font-size: calc(var(--fs-heading-mobile) * 0.38); margin: 0 auto 16px; }
+    .otap-hero__desc { font-size: var(--fs-desc-mobile); margin-bottom: 24px; }
+    .otap-hero__actions { flex-direction: column; width: 100%; gap: 12px; }
+    .otap-btn { width: 100%; }
+    .otap-hero__thumbnails { justify-content: center; margin-top: 16px; }
+    .otap-hero__card-wrapper { order: 3; justify-content: center; width: 100%; margin-top: 24px; }
+    .otap-hero__glass-card { width: 100%; max-width: 380px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .otap-hero * { transition-duration: 0.01ms !important; } }
+{%- endstyle -%}
+
+{%- liquid
+  assign thumb_blocks = section.blocks | where: 'type', 'thumbnail'
+-%}
+
+<section
+  class="otap-hero section-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+>
+  <div
+    class="otap-hero__bg-gradient"
+    id="otap-bg-gradient-{{ section.id }}"
+    style="background: linear-gradient(160deg, {{ section.settings.color_bg_1 }} 0%, {{ section.settings.color_bg_2 }} 40%, #0a0a0a 100%);"
+  ></div>
+
+  <div class="otap-hero__bg-image" aria-hidden="true">
+    {% for block in thumb_blocks %}
+      {% if block.settings.bg_image != blank or block.settings.bg_image_mobile != blank %}
+        <style>
+          #otap-bg-img-{{ section.id }}-{{ forloop.index0 }} {
+            {% if block.settings.bg_image != blank %}
+              background-image: url('{{ block.settings.bg_image | image_url: width: 1600 }}');
+            {% endif %}
+          }
+          @media (max-width: 990px) {
+            #otap-bg-img-{{ section.id }}-{{ forloop.index0 }} {
+              {% if block.settings.bg_image_mobile != blank %}
+                background-image: url('{{ block.settings.bg_image_mobile | image_url: width: 800 }}');
+              {% elsif block.settings.bg_image != blank %}
+                background-image: url('{{ block.settings.bg_image | image_url: width: 800 }}');
+              {% endif %}
+            }
+          }
+        </style>
+      {% endif %}
+      <div
+        class="otap-hero__bg-image-item{% if forloop.first %} is-active{% endif %}"
+        id="otap-bg-img-{{ section.id }}-{{ forloop.index0 }}"
+      ></div>
+    {% endfor %}
+  </div>
+
+  <div class="otap-hero__overlay" aria-hidden="true"></div>
+  <div class="otap-hero__grid" aria-hidden="true"></div>
+
+  <div class="otap-hero__watermark" aria-hidden="true" id="otap-watermark-{{ section.id }}">
+    {{ section.settings.watermark }}
+  </div>
+
+  <div class="otap-hero__container">
+
+    <!-- LEFT: Content -->
+    <div class="otap-hero__content" id="otap-content-{{ section.id }}">
+
+      {% if section.settings.badge_text != blank %}
+        <div class="otap-hero__badge" id="otap-badge-{{ section.id }}">
+          {{ section.settings.badge_text }}
+        </div>
+      {% endif %}
+
+      <h1 class="otap-hero__title" id="otap-title-{{ section.id }}">
+        {{ section.settings.heading | newline_to_br }}
+      </h1>
+
+      {% if section.settings.accent_text != blank %}
+        <span class="otap-hero__accent line-ready" id="otap-accent-{{ section.id }}">
+          {{ section.settings.accent_text }}
+        </span>
+      {% endif %}
+
+      <p class="otap-hero__desc" id="otap-desc-{{ section.id }}">
+        {{ section.settings.description }}
+      </p>
+
+      <div class="otap-hero__actions">
+        {% if section.settings.btn_primary_text != blank %}
+          <a href="{{ section.settings.btn_primary_link }}" class="otap-btn otap-btn--primary" id="otap-btn-primary-{{ section.id }}">
+            {{ section.settings.btn_primary_text }}
+          </a>
+        {% endif %}
+        {% if section.settings.btn_secondary_text != blank %}
+          <a href="{{ section.settings.btn_secondary_link }}" class="otap-btn otap-btn--secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            {{ section.settings.btn_secondary_text }}
+          </a>
+        {% endif %}
+      </div>
+
+      {% if thumb_blocks.size > 1 %}
+        <div class="otap-hero__thumbnails" role="tablist" aria-label="Character slides">
+          {% for block in thumb_blocks %}
+            <button
+              class="otap-hero__thumb-btn{% if forloop.first %} is-active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-label="Slide {{ forloop.index }}"
+              {{ block.shopify_attributes }}
+            >
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 128 | image_tag: loading: 'lazy', alt: block.settings.slide_title }}
+              {% else %}
+                {{ 'image' | placeholder_svg_tag }}
+              {% endif %}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+    </div>
+
+    <!-- CENTER: Character images -->
+    <div class="otap-hero__character-wrapper" aria-label="Character display">
+      {% for block in thumb_blocks %}
+        {% if block.settings.char_image != blank %}
+          {{ block.settings.char_image
+            | image_url: width: 1200
+            | image_tag:
+              class: "otap-hero__character-slot js-char-slot",
+              loading: "eager",
+              fetchpriority: "high",
+              data-index: forloop.index0,
+              aria_hidden: "true"
+          }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'otap-hero__char-placeholder js-char-slot' }}
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- RIGHT: Glass Card -->
+    <div class="otap-hero__card-wrapper">
+      <div class="otap-hero__glass-card" id="otap-card-{{ section.id }}">
+        <span class="otap-card__subtitle" id="otap-card-sub-{{ section.id }}">
+          {{ section.settings.card_subtitle }}
+        </span>
+        <h3 class="otap-card__title" id="otap-card-title-{{ section.id }}">
+          {{ section.settings.card_title }}
+        </h3>
+
+        <div class="otap-hero__card-img-wrap">
+          {% for block in thumb_blocks %}
+            {%- assign slot_class = "otap-card__image-slot js-card-img-slot" -%}
+            {%- if forloop.first -%}{%- assign slot_class = slot_class | append: " is-active" -%}{%- endif -%}
+
+            {% if block.settings.card_image != blank %}
+              {{ block.settings.card_image
+                | image_url: width: 600
+                | image_tag:
+                  class: slot_class,
+                  loading: "lazy",
+                  data-index: forloop.index0
+              }}
+            {% elsif section.settings.card_image != blank and forloop.first %}
+              {{ section.settings.card_image
+                | image_url: width: 600
+                | image_tag:
+                  class: slot_class,
+                  loading: "lazy",
+                  data-index: forloop.index0
+              }}
+            {% else %}
+              <div
+                class="{{ slot_class }}"
+                data-index="{{ forloop.index0 }}"
+                style="background: rgba(255,255,255,0.05);"
+              ></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <a href="{{ section.settings.card_btn_link }}" class="otap-card__btn" id="otap-card-btn-text-{{ section.id }}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-9.8-3h11.45c.75 0 1.41-.41 1.75-1.03l3.26-5.92A1 1 0 0 0 22 6H6.21L5.27 4H2v2h2l3.6 7.59-1.35 2.44C5.16 16.37 5.56 17 6.2 17h13.8v-2H6.76l1.08-2z"/></svg>
+          <span class="js-card-btn-label">{{ section.settings.card_btn_text }}</span>
+        </a>
+
+        {% if thumb_blocks.size > 1 %}
+          <div class="otap-card__nav">
+            <button class="otap-card__nav-btn" id="otap-prev-{{ section.id }}" aria-label="Previous slide">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <div class="otap-card__nav-dots" id="otap-dots-{{ section.id }}">
+              {% for block in thumb_blocks %}
+                <button
+                  class="otap-card__nav-dot{% if forloop.first %} is-active{% endif %}"
+                  data-index="{{ forloop.index0 }}"
+                  aria-label="Go to slide {{ forloop.index }}"
+                ></button>
+              {% endfor %}
+            </div>
+            <button class="otap-card__nav-btn" id="otap-next-{{ section.id }}" aria-label="Next slide">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  var sid = '{{ section.id }}';
+  var section = document.querySelector('.section-' + sid);
+  if (!section) return;
+
+  var charSlots = section.querySelectorAll('.js-char-slot');
+  if (charSlots.length) charSlots[0].classList.add('is-active');
+
+  var cardImgSlots  = section.querySelectorAll('.js-card-img-slot');
+  if (cardImgSlots.length) cardImgSlots[0].classList.add('is-active');
+
+  {% if thumb_blocks.size > 1 %}
+  var slideData = [
+    {% for block in thumb_blocks %}
+    {
+      bg1: {{ block.settings.color_slide_bg1 | default: section.settings.color_bg_1 | json }},
+      bg2: {{ block.settings.color_slide_bg2 | default: section.settings.color_bg_2 | json }},
+      badge: {{ block.settings.slide_badge | default: section.settings.badge_text | json }},
+      title: {{ block.settings.slide_title | default: section.settings.heading | json }},
+      accent: {{ block.settings.slide_accent | default: section.settings.accent_text | json }},
+      desc: {{ block.settings.slide_desc | default: section.settings.description | json }},
+      cardSub: {{ block.settings.slide_card_subtitle | default: section.settings.card_subtitle | json }},
+      cardTitle: {{ block.settings.slide_card_title | default: section.settings.card_title | json }},
+      cardBtn: {{ block.settings.slide_card_btn_text | default: section.settings.card_btn_text | json }},
+      cardLink: {{ block.settings.slide_card_btn_link | default: section.settings.card_btn_link | json }},
+      btnPrimaryColor: {{ block.settings.color_btn_primary | default: section.settings.color_btn_primary | json }},
+      accentColor: {{ block.settings.color_accent | default: section.settings.color_accent | json }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+
+  var currentIndex = 0;
+  var isAnimating = false;
+
+  var bgGradient    = document.getElementById('otap-bg-gradient-' + sid);
+  var bgImgs        = section.querySelectorAll('.otap-hero__bg-image-item');
+  var thumbBtns     = section.querySelectorAll('.otap-hero__thumb-btn');
+  var navDots       = section.querySelectorAll('.otap-card__nav-dot');
+  var prevBtn       = document.getElementById('otap-prev-' + sid);
+  var nextBtn       = document.getElementById('otap-next-' + sid);
+  var elBadge       = document.getElementById('otap-badge-' + sid);
+  var elTitle       = document.getElementById('otap-title-' + sid);
+  var elAccent      = document.getElementById('otap-accent-' + sid);
+  var elDesc        = document.getElementById('otap-desc-' + sid);
+  var elCardSub     = document.getElementById('otap-card-sub-' + sid);
+  var elCardTitle   = document.getElementById('otap-card-title-' + sid);
+  var elCardBtnLink = document.getElementById('otap-card-btn-text-' + sid);
+  var elCardBtnLabel= elCardBtnLink ? elCardBtnLink.querySelector('.js-card-btn-label') : null;
+  var elPrimaryBtn  = document.getElementById('otap-btn-primary-' + sid);
+
+  var enableAutoplay = {{ section.settings.enable_autoplay | json }};
+  var autoplayInterval = {{ section.settings.autoplay_interval | default: 5 }} * 1000;
+  var autoplayTimer = null;
+
+  function startAutoplay() {
+    if (!enableAutoplay) return;
+    
+    // FIX: Always clear any existing interval before starting a new one
+    // This stops the multiple overlapping timers that made it go crazy
+    stopAutoplay(); 
+    
+    autoplayTimer = setInterval(function() {
+      goToSlide((currentIndex + 1) % slideData.length);
+    }, autoplayInterval);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function resetAutoplay() {
+    if (enableAutoplay) {
+      startAutoplay(); // startAutoplay now safely clears the old one
+    }
+  }
+
+  function goToSlide(newIndex) {
+    if (isAnimating || newIndex === currentIndex || newIndex < 0 || newIndex >= slideData.length) return;
+    
+    /* Lock the animation state so rapid swiping doesn't cause glitches */
+    isAnimating = true;
+
+    var oldIndex = currentIndex;
+    currentIndex = newIndex;
+    var data = slideData[newIndex];
+
+    /* Update Buttons */
+    thumbBtns.forEach(function(b, i) {
+      b.classList.toggle('is-active', i === newIndex);
+      b.setAttribute('aria-selected', i === newIndex ? 'true' : 'false');
+    });
+    navDots.forEach(function(d, i) { d.classList.toggle('is-active', i === newIndex); });
+
+    /* Update Background Gradients */
+    if (bgGradient && data.bg1 && data.bg2) {
+      bgGradient.style.background =
+        'linear-gradient(160deg, ' + data.bg1 + ' 0%, ' + data.bg2 + ' 40%, #0a0a0a 100%)';
+    }
+
+    /* Update Background Images (Z-index handled to prevent flashing) */
+    bgImgs.forEach(function(el, i) {
+      el.classList.toggle('is-active', i === newIndex);
+    });
+
+    /* Update Character Images (Smooth Slide + Z-index logic) */
+    var oldChar = charSlots[oldIndex];
+    var newChar = charSlots[newIndex];
+    if (oldChar) oldChar.classList.remove('is-active');
+    if (newChar) newChar.classList.add('is-active');
+
+    /* Update Glass Card Images */
+    cardImgSlots.forEach(function(el, i) {
+      el.classList.toggle('is-active', i === newIndex);
+    });
+
+    /* TEXT ANIMATION: First Fade Out & slide down slightly */
+    var textEls = [elBadge, elTitle, elAccent, elDesc, elCardSub, elCardTitle].filter(Boolean);
+    textEls.forEach(function(el) { 
+      el.style.opacity = '0'; 
+      el.style.transform = 'translateY(8px)';
+    });
+
+    /* Wait for text to fade out (300ms), then swap content and fade back in */
+    setTimeout(function() {
+      if (elBadge && data.badge) elBadge.textContent = data.badge;
+      if (elTitle && data.title) elTitle.innerHTML = data.title.replace(/\n/g, '<br>');
+      if (elAccent && data.accent) elAccent.textContent = data.accent;
+      if (elDesc && data.desc) elDesc.textContent = data.desc;
+      if (elCardSub && data.cardSub) elCardSub.textContent = data.cardSub;
+      if (elCardTitle && data.cardTitle) elCardTitle.textContent = data.cardTitle;
+      if (elCardBtnLabel && data.cardBtn) elCardBtnLabel.textContent = data.cardBtn;
+      if (elCardBtnLink && data.cardLink) elCardBtnLink.href = data.cardLink;
+      if (elAccent && data.accentColor) elAccent.style.color = data.accentColor;
+      if (elPrimaryBtn && data.btnPrimaryColor) elPrimaryBtn.style.background = data.btnPrimaryColor;
+
+      textEls.forEach(function(el) { 
+        el.style.opacity = '1'; 
+        el.style.transform = 'translateY(0)';
+      });
+
+      if (elAccent) {
+        elAccent.classList.remove('line-ready');
+        void elAccent.offsetWidth;
+        elAccent.classList.add('line-ready');
+      }
+    }, 300);
+
+    /* Unlock the swipe/click after transitions are fully complete */
+    setTimeout(function() {
+      isAnimating = false;
+    }, 700);
+  }
+
+  thumbBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() { goToSlide(parseInt(btn.dataset.index, 10)); resetAutoplay(); });
+  });
+  navDots.forEach(function(dot) {
+    dot.addEventListener('click', function() { goToSlide(parseInt(dot.dataset.index, 10)); resetAutoplay(); });
+  });
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function() {
+      goToSlide((currentIndex - 1 + slideData.length) % slideData.length);
+      resetAutoplay();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function() {
+      goToSlide((currentIndex + 1) % slideData.length);
+      resetAutoplay();
+    });
+  }
+
+  // Pause autoplay on hover
+  section.addEventListener('mouseenter', stopAutoplay);
+  section.addEventListener('mouseleave', startAutoplay);
+
+  // Start autoplay initially
+  startAutoplay();
+
+  // --- STRICT MOBILE SWIPE LOGIC (No sudden flashes while scrolling down) ---
+  var touchStartX = 0;
+  var touchStartY = 0;
+
+  section.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  section.addEventListener('touchend', function(e) {
+    var touchEndX = e.changedTouches[0].screenX;
+    var touchEndY = e.changedTouches[0].screenY;
+
+    var diffX = touchStartX - touchEndX;
+    var diffY = touchStartY - touchEndY;
+    var swipeThreshold = 50; 
+
+    // STRICT CHECK: Only trigger swipe if Horizontal movement is much larger than Vertical movement
+    // This prevents accidental swipes when the user is simply scrolling down the page.
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > swipeThreshold) {
+      if (diffX > 0) {
+        // Swiped Left
+        goToSlide((currentIndex + 1) % slideData.length);
+        resetAutoplay();
+      } else {
+        // Swiped Right
+        goToSlide((currentIndex - 1 + slideData.length) % slideData.length);
+        resetAutoplay();
+      }
+    }
+  }, { passive: true });
+  // --------------------------------------------------------------------------
+  {% endif %}
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Anime Editorial Hero",
+  "settings": [
+    { "type": "header", "content": "Autoplay Settings" },
+    { "type": "checkbox", "id": "enable_autoplay", "label": "Enable Auto-slide", "default": true },
+    { "type": "range", "id": "autoplay_interval", "min": 3, "max": 10, "step": 1, "unit": "sec", "label": "Auto-slide Interval", "default": 5 },
+    { "type": "header", "content": "Global Text Content" },
+    { "type": "text", "id": "badge_text", "label": "Badge Text (default)", "default": "アニメの世界にようこそ" },
+    { "type": "textarea", "id": "heading", "label": "Heading (default)", "default": "ENTER\nTHE UNIVERSE" },
+    { "type": "text", "id": "accent_text", "label": "Accent Text (default)", "default": "BIJARE PLANET" },
+    { "type": "textarea", "id": "description", "label": "Description (default)", "default": "Premium anime lifestyle, fashion, figures and collectibles inspired by a boundless universe." },
+    { "type": "text", "id": "watermark", "label": "Background Watermark Text", "default": "OTAP" },
+    { "type": "header", "content": "Global Buttons" },
+    { "type": "text", "id": "btn_primary_text", "label": "Primary Button Text", "default": "Explore Collection" },
+    { "type": "url", "id": "btn_primary_link", "label": "Primary Button Link" },
+    { "type": "text", "id": "btn_secondary_text", "label": "Secondary Button Text", "default": "Watch Trailer" },
+    { "type": "url", "id": "btn_secondary_link", "label": "Secondary Button Link" },
+    { "type": "header", "content": "Global Collection Card" },
+    { "type": "text", "id": "card_subtitle", "label": "Card Subtitle (default)", "default": "NEW DROP" },
+    { "type": "text", "id": "card_title", "label": "Card Title (default)", "default": "CYBER COLLECTION" },
+    { "type": "image_picker", "id": "card_image", "label": "Card Image (fallback)" },
+    { "type": "text", "id": "card_btn_text", "label": "Card Button Text", "default": "SHOP NOW" },
+    { "type": "url", "id": "card_btn_link", "label": "Card Link" },
+    { "type": "header", "content": "Global Colors" },
+    { "type": "color", "id": "color_bg_1", "label": "Default BG Gradient Top", "default": "#cc1111" },
+    { "type": "color", "id": "color_bg_2", "label": "Default BG Gradient Mid", "default": "#7f1d1d" },
+    { "type": "color", "id": "color_heading", "label": "Heading Color", "default": "#ffffff" },
+    { "type": "color", "id": "color_desc", "label": "Description Color", "default": "#e5e7eb" },
+    { "type": "color", "id": "color_badge_bg", "label": "Badge Background", "default": "#facc15" },
+    { "type": "color", "id": "color_badge_text", "label": "Badge Text", "default": "#000000" },
+    { "type": "color", "id": "color_btn_primary", "label": "Primary Button Color", "default": "#ef4444" },
+    { "type": "color", "id": "color_accent", "label": "Accent Text Color", "default": "#facc15" },
+    { "type": "color", "id": "color_watermark", "label": "Watermark Outline Color", "default": "#ffffff" },
+    { "type": "color", "id": "color_card_bg", "label": "Card Background Base", "default": "#ffffff" },
+    { "type": "color", "id": "color_card_text", "label": "Card Title Color", "default": "#ffffff" },
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "fs_heading_desktop", "min": 40, "max": 140, "step": 2, "unit": "px", "label": "Desktop Heading Size", "default": 100 },
+    { "type": "range", "id": "fs_heading_mobile", "min": 30, "max": 80, "step": 2, "unit": "px", "label": "Mobile Heading Size", "default": 50 },
+    { "type": "range", "id": "fs_desc_desktop", "min": 14, "max": 24, "step": 1, "unit": "px", "label": "Desktop Description Size", "default": 16 },
+    { "type": "range", "id": "fs_desc_mobile", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Mobile Description Size", "default": 14 },
+    { "type": "range", "id": "fs_btn", "min": 12, "max": 20, "step": 1, "unit": "px", "label": "Button Font Size", "default": 14 },
+    { "type": "range", "id": "fs_watermark", "min": 10, "max": 40, "step": 1, "unit": "vw", "label": "Watermark Size", "default": 25 },
+    { "type": "select", "id": "font_weight", "label": "Heading Font Weight", "options": [{ "value": "400", "label": "Normal" }, { "value": "700", "label": "Bold" }, { "value": "900", "label": "Black" }], "default": "900" },
+    { "type": "range", "id": "letter_spacing", "min": -5, "max": 10, "step": 1, "unit": "px", "label": "Letter Spacing", "default": 0 },
+    { "type": "text", "id": "line_height", "label": "Line Height", "default": "1.1" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "desktop_height", "min": 60, "max": 120, "step": 5, "unit": "vh", "label": "Desktop Section Height", "default": 100 },
+    { "type": "range", "id": "char_width_desktop", "min": 30, "max": 150, "step": 2, "unit": "%", "label": "Desktop Character Width", "default": 100 },
+    { "type": "range", "id": "char_width_mobile", "min": 50, "max": 150, "step": 2, "unit": "%", "label": "Mobile Character Width", "default": 100 },
+    { "type": "range", "id": "content_width", "min": 20, "max": 60, "step": 1, "unit": "%", "label": "Left Content Area Width", "default": 35 },
+    { "type": "range", "id": "card_width", "min": 250, "max": 500, "step": 10, "unit": "px", "label": "Collection Card Width", "default": 350 }
+  ],
+  "blocks": [
+    {
+      "type": "thumbnail",
+      "name": "Slide",
+      "limit": 6,
+      "settings": [
+        { "type": "header", "content": "Thumbnail Image" },
+        { "type": "image_picker", "id": "image", "label": "Thumbnail Image (small nav button)" },
+        { "type": "header", "content": "Slide Images" },
+        { "type": "image_picker", "id": "char_image", "label": "Main Character Image (transparent PNG)" },
+        { "type": "image_picker", "id": "bg_image", "label": "Background Image (optional, overlays gradient)" },
+        { "type": "image_picker", "id": "bg_image_mobile", "label": "Background Image Mobile (optional)" },
+        { "type": "image_picker", "id": "card_image", "label": "Card Product Image" },
+        { "type": "header", "content": "Slide Colors" },
+        { "type": "color", "id": "color_slide_bg1", "label": "Slide BG Gradient Top", "default": "#cc1111" },
+        { "type": "color", "id": "color_slide_bg2", "label": "Slide BG Gradient Mid", "default": "#7f1d1d" },
+        { "type": "color", "id": "color_btn_primary", "label": "Primary Button Color (this slide)", "default": "#ef4444" },
+        { "type": "color", "id": "color_accent", "label": "Accent Text Color (this slide)", "default": "#facc15" },
+        { "type": "header", "content": "Slide Text (overrides global)" },
+        { "type": "text", "id": "slide_badge", "label": "Badge Text" },
+        { "type": "textarea", "id": "slide_title", "label": "Heading" },
+        { "type": "text", "id": "slide_accent", "label": "Accent Text" },
+        { "type": "textarea", "id": "slide_desc", "label": "Description" },
+        { "type": "header", "content": "Slide Card Text" },
+        { "type": "text", "id": "slide_card_subtitle", "label": "Card Subtitle" },
+        { "type": "text", "id": "slide_card_title", "label": "Card Title" },
+        { "type": "text", "id": "slide_card_btn_text", "label": "Card Button Text" },
+        { "type": "url", "id": "slide_card_btn_link", "label": "Card Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Anime Editorial Hero",
+      "blocks": [
+        { "type": "thumbnail" },
+        { "type": "thumbnail" },
+        { "type": "thumbnail" },
+        { "type": "thumbnail" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1778 @@
+{% comment %}
+  OTAP Main Product Section - Enhanced v2
+  - Cyberpunk / Anime Collectible styling matching homepage
+  - Thumbnail gallery with main image switcher
+  - Collapsible tabs: Description / Additional Info / Shipping
+  - Full Theme Editor color + font size controls
+  - Sticky mobile ATC bar
+  - Trust badges
+  - AJAX Add to Cart
+  - prefers-reduced-motion support
+{% endcomment %}
+
+{%- liquid
+  assign product = section.settings.product | default: product
+  assign bg_color = section.settings.bg_color | default: '#080808'
+  assign text_color = section.settings.text_color | default: '#ffffff'
+  assign accent_color = section.settings.accent_color | default: '#facc15'
+  assign btn_bg_color = section.settings.btn_bg_color | default: '#facc15'
+  assign btn_text_color = section.settings.btn_text_color | default: '#000000'
+  assign btn_border_color = section.settings.btn_border_color | default: '#facc15'
+  assign tab_active_color = section.settings.tab_active_color | default: '#facc15'
+  assign tab_head_color = section.settings.tab_head_color | default: 'rgba(255,255,255,0.65)'
+  assign tab_content_color = section.settings.tab_content_color | default: 'rgba(255,255,255,0.65)'
+  assign price_color = section.settings.price_color | default: '#facc15'
+  assign price_was_color = section.settings.price_was_color | default: 'rgba(255,255,255,0.35)'
+  assign eyebrow_color = section.settings.eyebrow_color | default: '#facc15'
+  assign scan_label_color = section.settings.scan_label_color | default: '#facc15'
+  assign stock_in_color = section.settings.stock_in_color | default: '#00c864'
+  assign stock_out_color = section.settings.stock_out_color | default: '#ff6060'
+  assign option_label_color = section.settings.option_label_color | default: 'rgba(255,255,255,0.5)'
+  assign option_selected_color = section.settings.option_selected_color | default: '#facc15'
+  assign pill_text_color = section.settings.pill_text_color | default: '#ffffff'
+  assign trust_icon_color = section.settings.trust_icon_color | default: '#facc15'
+  assign trust_text_color = section.settings.trust_text_color | default: 'rgba(255,255,255,0.6)'
+  assign ghost_btn_color = section.settings.ghost_btn_color | default: 'rgba(255,255,255,0.5)'
+  assign ghost_btn_hover_color = section.settings.ghost_btn_hover_color | default: '#facc15'
+  assign current_variant = product.selected_or_first_available_variant
+  assign title_size_desktop = section.settings.title_size_desktop | default: 48
+  assign title_size_mobile = section.settings.title_size_mobile | default: 30
+  assign price_size_desktop = section.settings.price_size_desktop | default: 36
+  assign price_size_mobile = section.settings.price_size_mobile | default: 28
+  assign desc_size_desktop = section.settings.desc_size_desktop | default: 15
+  assign desc_size_mobile = section.settings.desc_size_mobile | default: 14
+  assign tab_content_size_desktop = section.settings.tab_content_size_desktop | default: 14
+  assign tab_content_size_mobile = section.settings.tab_content_size_mobile | default: 13
+  assign eyebrow_size_desktop = section.settings.eyebrow_size_desktop | default: 11
+  assign eyebrow_size_mobile = section.settings.eyebrow_size_mobile | default: 10
+  assign badge_size_desktop = section.settings.badge_size_desktop | default: 10
+  assign badge_size_mobile = section.settings.badge_size_mobile | default: 10
+  assign option_label_size = section.settings.option_label_size | default: 11
+  assign pill_size = section.settings.pill_size | default: 13
+  assign tab_label_size = section.settings.tab_label_size | default: 11
+  assign trust_text_size = section.settings.trust_text_size | default: 11
+  assign ghost_btn_size = section.settings.ghost_btn_size | default: 11
+  assign media_aspect_ratio = section.settings.media_aspect_ratio | default: '1/1'
+  assign corner_svg_width = section.settings.corner_svg_width | default: 18
+  assign thumb_svg_width = section.settings.thumb_svg_width | default: 60
+  assign trust_svg_width = section.settings.trust_svg_width | default: 20
+  assign tab_svg_width = section.settings.tab_svg_width | default: 16
+  assign atc_svg_width = section.settings.atc_svg_width | default: 18
+  assign ghost_svg_width = section.settings.ghost_svg_width | default: 16
+-%}
+
+{%- style -%}
+#otap-pdp-{{ section.id }} {
+  --pdp-bg:              {{ bg_color }};
+  --pdp-text:            {{ text_color }};
+  --pdp-accent:          {{ accent_color }};
+  --pdp-btn-bg:          {{ btn_bg_color }};
+  --pdp-btn-text:        {{ btn_text_color }};
+  --pdp-btn-border:      {{ btn_border_color }};
+  --pdp-tab-active:      {{ tab_active_color }};
+  --pdp-tab-head-color:  {{ tab_head_color }};
+  --pdp-tab-content-color: {{ tab_content_color }};
+  --pdp-price-color:     {{ price_color }};
+  --pdp-price-was:       {{ price_was_color }};
+  --pdp-eyebrow-color:   {{ eyebrow_color }};
+  --pdp-scan-color:      {{ scan_label_color }};
+  --pdp-stock-in:        {{ stock_in_color }};
+  --pdp-stock-out:       {{ stock_out_color }};
+  --pdp-opt-label:       {{ option_label_color }};
+  --pdp-opt-selected:    {{ option_selected_color }};
+  --pdp-pill-text:       {{ pill_text_color }};
+  --pdp-trust-icon:      {{ trust_icon_color }};
+  --pdp-trust-text:      {{ trust_text_color }};
+  --pdp-ghost-color:     {{ ghost_btn_color }};
+  --pdp-ghost-hover:     {{ ghost_btn_hover_color }};
+  --pdp-pt:              {{ section.settings.padding_top | default: 60 }}px;
+  --pdp-pb:              {{ section.settings.padding_bottom | default: 100 }}px;
+  --pdp-title-size:      {{ title_size_desktop }}px;
+  --pdp-price-size:      {{ price_size_desktop }}px;
+  --pdp-desc-size:       {{ desc_size_desktop }}px;
+  --pdp-tab-size:        {{ tab_content_size_desktop }}px;
+  --pdp-eyebrow-size:    {{ eyebrow_size_desktop }}px;
+  --pdp-badge-size:      {{ badge_size_desktop }}px;
+  --pdp-opt-label-size:  {{ option_label_size }}px;
+  --pdp-pill-size:       {{ pill_size }}px;
+  --pdp-tab-label-size:  {{ tab_label_size }}px;
+  --pdp-trust-size:      {{ trust_text_size }}px;
+  --pdp-ghost-size:      {{ ghost_btn_size }}px;
+  --pdp-media-ratio:     {{ media_aspect_ratio }};
+  --pdp-corner-sz:       {{ corner_svg_width }}px;
+  --pdp-thumb-sz:        {{ thumb_svg_width }}px;
+  --pdp-trust-icon-sz:   {{ trust_svg_width }}px;
+  --pdp-tab-icon-sz:     {{ tab_svg_width }}px;
+  --pdp-atc-icon-sz:     {{ atc_svg_width }}px;
+  --pdp-ghost-icon-sz:   {{ ghost_svg_width }}px;
+}
+@media (max-width: 767px) {
+  #otap-pdp-{{ section.id }} {
+    --pdp-title-size:    {{ title_size_mobile }}px;
+    --pdp-price-size:    {{ price_size_mobile }}px;
+    --pdp-desc-size:     {{ desc_size_mobile }}px;
+    --pdp-tab-size:      {{ tab_content_size_mobile }}px;
+    --pdp-eyebrow-size:  {{ eyebrow_size_mobile }}px;
+    --pdp-badge-size:    {{ badge_size_mobile }}px;
+  }
+}
+
+@keyframes pdp-ambient-drift-{{ section.id }} {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, -30px) scale(1.05); }
+  100% { transform: translate(-20px, 20px) scale(0.97); }
+}
+@keyframes pdp-spin-{{ section.id }} {
+  to { transform: rotate(360deg); }
+}
+@keyframes pdp-fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+{%- endstyle -%}
+
+<!-- ══════════════════════════════════════════════
+     SECTION WRAPPER
+══════════════════════════════════════════════ -->
+<section id="otap-pdp-{{ section.id }}" class="otap-pdp" aria-label="{{ product.title | escape }}">
+
+  <!-- Ambient glows -->
+  <div class="otap-pdp__glow otap-pdp__glow--1" aria-hidden="true"
+       style="animation: pdp-ambient-drift-{{ section.id }} 22s ease-in-out infinite alternate;"></div>
+  <div class="otap-pdp__glow otap-pdp__glow--2" aria-hidden="true"
+       style="animation: pdp-ambient-drift-{{ section.id }} 28s ease-in-out infinite alternate-reverse;"></div>
+  <div class="otap-pdp__noise" aria-hidden="true"></div>
+
+  <!-- Scanline overlay -->
+  <div class="otap-pdp__scanlines" aria-hidden="true"></div>
+
+  <div class="otap-pdp__container">
+    <div class="otap-pdp__grid">
+
+      <!-- ════════════════════════════════════
+           LEFT: MEDIA GALLERY
+      ════════════════════════════════════ -->
+      <div class="otap-pdp__media-col">
+
+        <!-- Main Image -->
+        <div class="otap-pdp__main-media" id="pdp-main-media-{{ section.id }}">
+          <div class="otap-pdp__corner otap-pdp__corner--tl" aria-hidden="true" style="width:var(--pdp-corner-sz);height:var(--pdp-corner-sz);"></div>
+          <div class="otap-pdp__corner otap-pdp__corner--tr" aria-hidden="true" style="width:var(--pdp-corner-sz);height:var(--pdp-corner-sz);"></div>
+          <div class="otap-pdp__corner otap-pdp__corner--bl" aria-hidden="true" style="width:var(--pdp-corner-sz);height:var(--pdp-corner-sz);"></div>
+          <div class="otap-pdp__corner otap-pdp__corner--br" aria-hidden="true" style="width:var(--pdp-corner-sz);height:var(--pdp-corner-sz);"></div>
+          <div class="otap-pdp__main-badge" aria-hidden="true">
+            <span class="otap-pdp__scan-label">SCAN // PREVIEW</span>
+          </div>
+          <div class="otap-pdp__main-wrap">
+            {%- if product.media.size > 0 -%}
+              {%- for media in product.media -%}
+                <div class="otap-pdp__main-slide {% if forloop.first %}is-active{% endif %}"
+                     data-media-index="{{ forloop.index0 }}"
+                     id="pdp-slide-{{ section.id }}-{{ forloop.index0 }}">
+                  {%- if media.media_type == 'image' -%}
+                    <img src="{{ media.preview_image | image_url: width: 1200 }}"
+                         alt="{{ media.alt | default: product.title | escape }}"
+                         class="otap-pdp__main-img"
+                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                         width="{{ media.preview_image.width }}"
+                         height="{{ media.preview_image.height }}">
+                  {%- elsif media.media_type == 'video' -%}
+                    {{ media | media_tag: class: 'otap-pdp__main-img', autoplay: false, loop: true, muted: true }}
+                  {%- else -%}
+                    {{ media | media_tag: class: 'otap-pdp__main-img' }}
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              <div class="otap-pdp__main-slide is-active">
+                {{ 'product-1' | placeholder_svg_tag: 'otap-pdp__main-img otap-pdp__img--ph' }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <!-- Thumbnails -->
+        {%- if product.media.size > 1 -%}
+          <div class="otap-pdp__thumbs" id="pdp-thumbs-{{ section.id }}" role="list">
+            {%- for media in product.media -%}
+              <button class="otap-pdp__thumb {% if forloop.first %}is-active{% endif %}"
+                      data-thumb-index="{{ forloop.index0 }}"
+                      aria-label="View image {{ forloop.index }}"
+                      role="listitem">
+                <img src="{{ media.preview_image | image_url: width: 200 }}"
+                     alt="{{ media.alt | default: product.title | escape }}"
+                     loading="lazy"
+                     width="200"
+                     height="200">
+                <span class="otap-pdp__thumb-overlay" aria-hidden="true"></span>
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+      </div>
+
+      <!-- ════════════════════════════════════
+           RIGHT: PRODUCT INFO
+      ════════════════════════════════════ -->
+      <div class="otap-pdp__info-col">
+        <div class="otap-pdp__info-sticky">
+
+          <!-- Eyebrow + Title + Price -->
+          <div class="otap-pdp__header otap-pdp__anim" data-pdp-anim>
+
+            <!-- Eyebrow -->
+            <div class="otap-pdp__eyebrow">
+              <span class="otap-pdp__eyebrow-line" aria-hidden="true"></span>
+              <span class="otap-pdp__eyebrow-text">{{ product.vendor | default: 'OTAP SYSTEM' }}</span>
+              <span class="otap-pdp__eyebrow-line" aria-hidden="true"></span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="otap-pdp__title">{{ product.title | default: 'Cybernetic Artifact' }}</h1>
+
+            <!-- Rating placeholder (shows if metafield exists or hidden) -->
+            {%- if product.metafields.reviews.rating.value != blank -%}
+              <div class="otap-pdp__rating" aria-label="Rating">
+                {%- assign rating_val = product.metafields.reviews.rating.value | round -%}
+                {%- for i in (1..5) -%}
+                  <span class="otap-pdp__star {% if i <= rating_val %}is-filled{% endif %}" aria-hidden="true">&#9733;</span>
+                {%- endfor -%}
+                <span class="otap-pdp__rating-count">({{ product.metafields.reviews.rating_count.value }})</span>
+              </div>
+            {%- endif -%}
+
+            <!-- Price -->
+            <div class="otap-pdp__price-wrap">
+              <span class="otap-pdp__price js-pdp-price">
+                {{ current_variant.price | money }}
+              </span>
+              {%- if current_variant.compare_at_price > current_variant.price -%}
+                <s class="otap-pdp__price-was js-pdp-compare">{{ current_variant.compare_at_price | money }}</s>
+                {%- assign savings = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+                <span class="otap-pdp__price-save js-pdp-save">SAVE {{ savings }}%</span>
+              {%- endif -%}
+              <span class="otap-pdp__stock-badge js-pdp-badge {% unless current_variant.available %}is-out{% endunless %}">
+                <span class="otap-pdp__stock-dot" aria-hidden="true"></span>
+                {%- if current_variant.available -%}IN STOCK{%- else -%}SOLD OUT{%- endif -%}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Variant Selectors + Form -->
+          <div class="otap-pdp__form-wrap otap-pdp__anim" data-pdp-anim data-pdp-delay="1">
+            <form method="post" action="/cart/add"
+                  id="product-form-{{ section.id }}"
+                  class="otap-pdp__form"
+                  accept-charset="UTF-8"
+                  enctype="multipart/form-data"
+                  novalidate>
+              <input type="hidden" name="form_type" value="product">
+              <input type="hidden" name="utf8" value="&#x2713;">
+              <input type="hidden" name="id" class="js-pdp-id" value="{{ current_variant.id }}">
+
+              <!-- Variant Options -->
+              {%- unless product.has_only_default_variant -%}
+                <div class="otap-pdp__variants">
+                  {%- for option in product.options_with_values -%}
+                    <div class="otap-pdp__option-group">
+                      <div class="otap-pdp__option-header">
+                        <span class="otap-pdp__option-label">{{ option.name | upcase }}</span>
+                        <span class="otap-pdp__option-selected js-opt-selected-{{ section.id }}-{{ option.position }}">
+                          {{ option.selected_value }}
+                        </span>
+                      </div>
+                      <div class="otap-pdp__option-values" role="group" aria-label="{{ option.name }}">
+                        {%- for value in option.values -%}
+                          {%- assign opt_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                          <input type="radio"
+                                 id="opt-{{ opt_id }}"
+                                 name="options[{{ option.name | escape }}]"
+                                 value="{{ value | escape }}"
+                                 form="product-form-{{ section.id }}"
+                                 {% if option.selected_value == value %}checked{% endif %}
+                                 class="otap-pdp__radio sr-only"
+                                 data-option-pos="{{ option.position }}">
+                          <label for="opt-{{ opt_id }}" class="otap-pdp__pill">{{ value }}</label>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endunless -%}
+
+              <!-- Qty + ATC -->
+              <div class="otap-pdp__actions">
+                <div class="otap-pdp__qty" role="group" aria-label="Quantity">
+                  <button type="button" class="otap-pdp__qty-btn js-qty-minus" aria-label="Decrease quantity">
+                    <svg width="{{ section.settings.qty_svg_width | default: 14 }}" height="{{ section.settings.qty_svg_width | default: 14 }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </button>
+                  <input type="number"
+                         name="quantity"
+                         value="1"
+                         min="1"
+                         max="99"
+                         class="otap-pdp__qty-input js-qty-input"
+                         aria-label="Quantity">
+                  <button type="button" class="otap-pdp__qty-btn js-qty-plus" aria-label="Increase quantity">
+                    <svg width="{{ section.settings.qty_svg_width | default: 14 }}" height="{{ section.settings.qty_svg_width | default: 14 }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </button>
+                </div>
+
+                <button type="button"
+                        class="otap-pdp__atc js-pdp-atc {% unless current_variant.available %}is-out{% endunless %}"
+                        {% unless current_variant.available %}disabled{% endunless %}
+                        data-id="{{ current_variant.id }}">
+                  <span class="otap-pdp__atc-icon" aria-hidden="true">
+                    <svg width="{{ atc_svg_width }}" height="{{ atc_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  </span>
+                  <span class="otap-pdp__atc-label js-pdp-atc-label">
+                    {%- if current_variant.available -%}{{ section.settings.btn_text | default: 'ADD TO CART' }}{%- else -%}SOLD OUT{%- endif -%}
+                  </span>
+                  <span class="otap-pdp__atc-spinner" aria-hidden="true"
+                        style="animation: pdp-spin-{{ section.id }} 0.7s linear infinite;"></span>
+                </button>
+              </div>
+
+              <!-- Wishlist / Share row -->
+              <div class="otap-pdp__secondary-actions">
+                <button type="button" class="otap-pdp__ghost-btn js-pdp-wishlist" aria-label="Add to wishlist">
+                  <svg width="{{ ghost_svg_width }}" height="{{ ghost_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  {{ section.settings.wishlist_text | default: 'WISHLIST' }}
+                </button>
+                <button type="button" class="otap-pdp__ghost-btn js-pdp-share" aria-label="Share product">
+                  <svg width="{{ ghost_svg_width }}" height="{{ ghost_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  {{ section.settings.share_text | default: 'SHARE' }}
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Trust Badges -->
+          {%- if section.settings.show_trust_badges -%}
+            <div class="otap-pdp__trust otap-pdp__anim" data-pdp-anim data-pdp-delay="2">
+              {%- if section.settings.trust_1_text != blank -%}
+                <div class="otap-pdp__trust-item">
+                  <svg width="{{ trust_svg_width }}" height="{{ trust_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>{{ section.settings.trust_1_text }}</span>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.trust_2_text != blank -%}
+                <div class="otap-pdp__trust-item">
+                  <svg width="{{ trust_svg_width }}" height="{{ trust_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h5l2 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                  <span>{{ section.settings.trust_2_text }}</span>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.trust_3_text != blank -%}
+                <div class="otap-pdp__trust-item">
+                  <svg width="{{ trust_svg_width }}" height="{{ trust_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                  <span>{{ section.settings.trust_3_text }}</span>
+                </div>
+              {%- endif -%}
+              {%- if section.settings.trust_4_text != blank -%}
+                <div class="otap-pdp__trust-item">
+                  <svg width="{{ trust_svg_width }}" height="{{ trust_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>{{ section.settings.trust_4_text }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          <!-- Collapsible Tabs -->
+          <div class="otap-pdp__tabs otap-pdp__anim" data-pdp-anim data-pdp-delay="3" id="pdp-tabs-{{ section.id }}">
+
+            <!-- Tab: Description -->
+            <div class="otap-pdp__tab" data-tab-open="true">
+              <button class="otap-pdp__tab-head is-open"
+                      type="button"
+                      aria-expanded="true"
+                      aria-controls="pdp-tab-desc-{{ section.id }}">
+                <span class="otap-pdp__tab-icon" aria-hidden="true">
+                  <svg width="{{ tab_svg_width }}" height="{{ tab_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </span>
+                <span class="otap-pdp__tab-title">{{ section.settings.tab1_label | default: 'DESCRIPTION' }}</span>
+                <span class="otap-pdp__tab-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <div class="otap-pdp__tab-body is-open"
+                   id="pdp-tab-desc-{{ section.id }}"
+                   role="region">
+                <div class="otap-pdp__tab-content rte">
+                  {{ product.description | default: '<p>A high-tech garment crafted from memory-fabric. Engineered for the dystopian metropolis.</p>' }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Additional Information -->
+            <div class="otap-pdp__tab">
+              <button class="otap-pdp__tab-head"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="pdp-tab-info-{{ section.id }}">
+                <span class="otap-pdp__tab-icon" aria-hidden="true">
+                  <svg width="{{ tab_svg_width }}" height="{{ tab_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+                <span class="otap-pdp__tab-title">{{ section.settings.tab2_label | default: 'ADDITIONAL INFO' }}</span>
+                <span class="otap-pdp__tab-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <div class="otap-pdp__tab-body"
+                   id="pdp-tab-info-{{ section.id }}"
+                   role="region"
+                   hidden>
+                <div class="otap-pdp__tab-content">
+                  {%- if section.settings.tab2_content != blank -%}
+                    {{ section.settings.tab2_content }}
+                  {%- else -%}
+                    <!-- Auto-build from metafields if present, else show product dimensions/weight -->
+                    <table class="otap-pdp__info-table">
+                      {%- if product.type != blank -%}
+                        <tr><th>TYPE</th><td>{{ product.type }}</td></tr>
+                      {%- endif -%}
+                      {%- if product.vendor != blank -%}
+                        <tr><th>VENDOR</th><td>{{ product.vendor }}</td></tr>
+                      {%- endif -%}
+                      {%- if product.tags.size > 0 -%}
+                        <tr><th>TAGS</th><td>{{ product.tags | join: ', ' }}</td></tr>
+                      {%- endif -%}
+                      {%- for variant in product.variants limit: 1 -%}
+                        {%- if variant.weight > 0 -%}
+                          <tr><th>WEIGHT</th><td>{{ variant.weight | weight_with_unit }}</td></tr>
+                        {%- endif -%}
+                        {%- if variant.sku != blank -%}
+                          <tr><th>SKU</th><td>{{ variant.sku }}</td></tr>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </table>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Shipping & Returns -->
+            <div class="otap-pdp__tab">
+              <button class="otap-pdp__tab-head"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="pdp-tab-ship-{{ section.id }}">
+                <span class="otap-pdp__tab-icon" aria-hidden="true">
+                  <svg width="{{ tab_svg_width }}" height="{{ tab_svg_width }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h5l2 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </span>
+                <span class="otap-pdp__tab-title">{{ section.settings.tab3_label | default: 'SHIPPING & RETURNS' }}</span>
+                <span class="otap-pdp__tab-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <div class="otap-pdp__tab-body"
+                   id="pdp-tab-ship-{{ section.id }}"
+                   role="region"
+                   hidden>
+                <div class="otap-pdp__tab-content rte">
+                  {%- if section.settings.tab3_content != blank -%}
+                    {{ section.settings.tab3_content }}
+                  {%- else -%}
+                    <p>Orders are processed within 1-3 business days. Standard shipping takes 5-10 business days. Expedited and express options available at checkout.</p>
+                    <p>Returns accepted within 30 days of delivery. Items must be unused and in original packaging. Contact our support team to initiate a return.</p>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- end tabs -->
+
+        </div>
+      </div>
+      <!-- end info col -->
+
+    </div>
+  </div>
+
+  <!-- Variant JSON -->
+  <script type="application/json" id="PdpVariantJson-{{ section.id }}">
+    {{ product.variants | json }}
+  </script>
+
+</section>
+
+<!-- ════════════════════════════════════════════════
+     MOBILE STICKY ATC BAR
+════════════════════════════════════════════════ -->
+<div class="otap-sticky-atc" id="otap-sticky-{{ section.id }}" aria-hidden="true" style="--pdp-btn-bg: {{ btn_bg_color }}; --pdp-btn-text: {{ btn_text_color }}; --pdp-bg: {{ bg_color }}; --pdp-accent: {{ accent_color }};">
+  <div class="otap-sticky-atc__inner">
+    <div class="otap-sticky-atc__info">
+      <span class="otap-sticky-atc__name">{{ product.title | truncate: 28 }}</span>
+      <span class="otap-sticky-atc__price js-sticky-price">{{ current_variant.price | money }}</span>
+    </div>
+    <button type="button"
+            class="otap-sticky-atc__btn js-sticky-atc {% unless current_variant.available %}is-out{% endunless %}"
+            {% unless current_variant.available %}disabled{% endunless %}
+            data-id="{{ current_variant.id }}">
+      {%- if current_variant.available -%}{{ section.settings.btn_text | default: 'ADD TO CART' }}{%- else -%}SOLD OUT{%- endif -%}
+    </button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     STYLES
+════════════════════════════════════════════════ -->
+<style>
+/* ─── BASE ─── */
+#otap-pdp-{{ section.id }} {
+  position: relative;
+  background: var(--pdp-bg);
+  color: var(--pdp-text);
+  padding: var(--pdp-pt) 0 var(--pdp-pb);
+  overflow: hidden;
+  font-family: var(--font-body-family, 'Segoe UI', sans-serif);
+}
+
+/* ─── AMBIENT & NOISE ─── */
+.otap-pdp__glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  will-change: transform;
+}
+.otap-pdp__glow--1 {
+  top: -15%; left: -10%;
+  background: radial-gradient(circle, var(--pdp-accent) 0%, transparent 65%);
+  opacity: 0.07;
+}
+.otap-pdp__glow--2 {
+  bottom: 5%; right: -15%;
+  background: radial-gradient(circle, var(--pdp-accent) 0%, transparent 65%);
+  opacity: 0.05;
+}
+.otap-pdp__noise {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.03; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.otap-pdp__scanlines {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.02;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.4) 2px, rgba(255,255,255,0.4) 3px);
+}
+
+/* ─── LAYOUT ─── */
+.otap-pdp__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 5vw;
+  position: relative;
+  z-index: 2;
+}
+.otap-pdp__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* ─── MEDIA GALLERY ─── */
+.otap-pdp__media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.otap-pdp__main-media {
+  position: relative;
+  padding: 3px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  border-radius: 16px;
+  overflow: visible;
+}
+/* Glowing border effect */
+.otap-pdp__main-media::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 17px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--pdp-accent) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.08) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+}
+/* Corner brackets */
+.otap-pdp__corner {
+  position: absolute;
+  width: 18px; height: 18px;
+  z-index: 5;
+}
+.otap-pdp__corner--tl { top: -1px; left: -1px; border-top: 2px solid var(--pdp-accent); border-left: 2px solid var(--pdp-accent); border-radius: 2px 0 0 0; }
+.otap-pdp__corner--tr { top: -1px; right: -1px; border-top: 2px solid var(--pdp-accent); border-right: 2px solid var(--pdp-accent); border-radius: 0 2px 0 0; }
+.otap-pdp__corner--bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--pdp-accent); border-left: 2px solid var(--pdp-accent); border-radius: 0 0 0 2px; }
+.otap-pdp__corner--br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--pdp-accent); border-right: 2px solid var(--pdp-accent); border-radius: 0 0 2px 0; }
+
+/* Scan label */
+.otap-pdp__main-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 5;
+}
+.otap-pdp__scan-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--pdp-accent);
+  background: rgba(0,0,0,0.7);
+  padding: 4px 10px;
+  border: 1px solid rgba(250,204,21,0.25);
+  border-radius: 2px;
+}
+
+/* Main image wrap */
+.otap-pdp__main-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  aspect-ratio: 3/4;
+}
+.otap-pdp__main-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.otap-pdp__main-slide.is-active { opacity: 1; position: relative; }
+.otap-pdp__main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.otap-pdp__main-media:hover .otap-pdp__main-img { transform: scale(1.04); }
+.otap-pdp__img--ph { padding: 60px; opacity: 0.4; }
+
+/* Thumbnails */
+.otap-pdp__thumbs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.otap-pdp__thumb {
+  position: relative;
+  width: var(--pdp-thumb-sz); height: var(--pdp-thumb-sz);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.3s ease, transform 0.2s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+.otap-pdp__thumb img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.otap-pdp__thumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.35);
+  transition: opacity 0.3s ease;
+}
+.otap-pdp__thumb.is-active {
+  border-color: var(--pdp-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+.otap-pdp__thumb.is-active .otap-pdp__thumb-overlay { opacity: 0; }
+.otap-pdp__thumb:hover:not(.is-active) { border-color: rgba(255,255,255,0.25); }
+.otap-pdp__thumb:hover:not(.is-active) .otap-pdp__thumb-overlay { opacity: 0.1; }
+
+/* ─── PRODUCT INFO ─── */
+.otap-pdp__info-sticky {
+  position: sticky;
+  top: 100px;
+}
+
+/* Eyebrow */
+.otap-pdp__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.otap-pdp__eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--pdp-accent), transparent);
+  opacity: 0.4;
+}
+.otap-pdp__eyebrow-line:last-child {
+  background: linear-gradient(270deg, var(--pdp-accent), transparent);
+}
+.otap-pdp__eyebrow-text {
+  font-size: var(--pdp-eyebrow-size);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pdp-eyebrow-color);
+  white-space: nowrap;
+}
+
+/* Title */
+.otap-pdp__title {
+  font-size: var(--pdp-title-size);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+/* Rating */
+.otap-pdp__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.otap-pdp__star { color: rgba(255,255,255,0.2); font-size: 1rem; }
+.otap-pdp__star.is-filled { color: var(--pdp-accent); }
+.otap-pdp__rating-count { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-left: 6px; }
+
+/* Price */
+.otap-pdp__price-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.otap-pdp__price {
+  font-size: var(--pdp-price-size);
+  font-weight: 800;
+  color: var(--pdp-price-color);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.otap-pdp__price-was {
+  font-size: calc(var(--pdp-price-size) * 0.6);
+  color: var(--pdp-price-was);
+  text-decoration: line-through;
+}
+.otap-pdp__price-save {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ff4444;
+  background: rgba(255,68,68,0.12);
+  border: 1px solid rgba(255,68,68,0.25);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.otap-pdp__stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--pdp-badge-size);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 5px 12px;
+  border-radius: 3px;
+  background: rgba(0,200,100,0.1);
+  border: 1px solid rgba(0,200,100,0.25);
+  color: var(--pdp-stock-in);
+}
+.otap-pdp__stock-badge.is-out {
+  background: rgba(255,68,68,0.1);
+  border-color: rgba(255,68,68,0.25);
+  color: var(--pdp-stock-out);
+}
+.otap-pdp__stock-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Variant Options */
+.otap-pdp__variants {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+.otap-pdp__option-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.otap-pdp__option-label {
+  font-size: var(--pdp-opt-label-size);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--pdp-opt-label);
+  text-transform: uppercase;
+}
+.otap-pdp__option-selected {
+  font-size: calc(var(--pdp-opt-label-size) + 2px);
+  font-weight: 600;
+  color: var(--pdp-opt-selected);
+  letter-spacing: 0.06em;
+}
+.otap-pdp__option-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+.otap-pdp__pill {
+  display: inline-flex;
+  padding: 9px 22px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--pdp-pill-text);
+  font-size: var(--pdp-pill-size);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+.otap-pdp__pill:hover {
+  border-color: rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+.otap-pdp__radio:checked + .otap-pdp__pill {
+  background: var(--pdp-accent);
+  border-color: var(--pdp-accent);
+  color: #000;
+  box-shadow: 0 0 20px rgba(250,204,21,0.25), 0 0 6px rgba(250,204,21,0.15);
+}
+
+/* Actions */
+.otap-pdp__actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.otap-pdp__qty {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  height: 54px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+.otap-pdp__qty-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+.otap-pdp__qty-btn:hover {
+  color: var(--pdp-accent);
+  background: rgba(255,255,255,0.06);
+}
+.otap-pdp__qty-input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  width: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  -moz-appearance: textfield;
+}
+.otap-pdp__qty-input::-webkit-outer-spin-button,
+.otap-pdp__qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ATC Button */
+.otap-pdp__atc {
+  flex: 1;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--pdp-btn-bg);
+  color: var(--pdp-btn-text);
+  border: 2px solid var(--pdp-btn-border, var(--pdp-btn-bg));
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.otap-pdp__atc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.12);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.otap-pdp__atc:hover::before { opacity: 1; }
+.otap-pdp__atc:hover {
+  box-shadow: 0 0 30px rgba(250,204,21,0.3), 0 4px 20px rgba(0,0,0,0.4);
+  transform: translateY(-1px);
+}
+.otap-pdp__atc:active { transform: translateY(0); }
+.otap-pdp__atc.is-out {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.3);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.otap-pdp__atc.is-out::before { display: none; }
+.otap-pdp__atc.is-loading .otap-pdp__atc-label,
+.otap-pdp__atc.is-loading .otap-pdp__atc-icon { opacity: 0; }
+.otap-pdp__atc.is-loading .otap-pdp__atc-spinner { opacity: 1; }
+.otap-pdp__atc.is-added {
+  background: #00c864;
+  border-color: #00c864;
+  color: #000;
+}
+.otap-pdp__atc-spinner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.otap-pdp__atc-icon { display: flex; align-items: center; flex-shrink: 0; }
+
+/* Secondary actions */
+.otap-pdp__secondary-actions {
+  display: none;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.otap-pdp__ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--pdp-ghost-color);
+  font-size: var(--pdp-ghost-size);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.otap-pdp__ghost-btn:hover {
+  border-color: var(--pdp-ghost-hover);
+  color: var(--pdp-ghost-hover);
+}
+
+/* Trust Badges */
+.otap-pdp__trust {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  margin-bottom: 28px;
+}
+.otap-pdp__trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pdp-trust-text);
+  font-size: var(--pdp-trust-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.otap-pdp__trust-item svg { color: var(--pdp-trust-icon); flex-shrink: 0; }
+
+/* ─── TABS ─── */
+.otap-pdp__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.otap-pdp__tab {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.otap-pdp__tab:last-child { border-bottom: 0; }
+
+.otap-pdp__tab-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: rgba(255,255,255,0.02);
+  border: none;
+  color: var(--pdp-tab-head-color);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  text-align: left;
+}
+.otap-pdp__tab-head:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+.otap-pdp__tab-head.is-open {
+  background: rgba(250,204,21,0.05);
+  color: var(--pdp-tab-active);
+}
+.otap-pdp__tab-icon { display: flex; flex-shrink: 0; }
+.otap-pdp__tab-icon svg { stroke: currentColor; }
+.otap-pdp__tab-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.otap-pdp__tab-arrow {
+  display: flex;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+.otap-pdp__tab-head.is-open .otap-pdp__tab-arrow { transform: rotate(180deg); }
+
+.otap-pdp__tab-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.otap-pdp__tab-body.is-open { max-height: 1200px; }
+
+.otap-pdp__tab-content {
+  padding: 22px 22px 26px;
+  font-size: var(--pdp-tab-size);
+  line-height: 1.75;
+  color: var(--pdp-tab-content-color);
+}
+.otap-pdp__tab-content p { margin-bottom: 14px; }
+.otap-pdp__tab-content p:last-child { margin-bottom: 0; }
+.otap-pdp__tab-content ul,
+.otap-pdp__tab-content ol { padding-left: 20px; margin-bottom: 14px; }
+.otap-pdp__tab-content li { margin-bottom: 6px; }
+
+/* Description (tab 1) font */
+.otap-pdp__tab-body:first-child .otap-pdp__tab-content,
+.otap-pdp__tab:first-child .otap-pdp__tab-content {
+  font-size: var(--pdp-desc-size);
+}
+
+/* Additional Info table */
+.otap-pdp__info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.otap-pdp__info-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.otap-pdp__info-table th,
+.otap-pdp__info-table td {
+  padding: 10px 0;
+  text-align: left;
+  font-size: var(--pdp-tab-size);
+  color: rgba(255,255,255,0.65);
+}
+.otap-pdp__info-table th {
+  color: var(--pdp-accent);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  width: 38%;
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.otap-pdp__anim {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.otap-pdp__anim.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-pdp-delay="1"] { transition-delay: 0.12s; }
+[data-pdp-delay="2"] { transition-delay: 0.22s; }
+[data-pdp-delay="3"] { transition-delay: 0.32s; }
+@media (prefers-reduced-motion: reduce) {
+  .otap-pdp__anim { opacity: 1; transform: none; transition: none; will-change: auto; }
+  .otap-pdp__glow { animation: none !important; }
+  .otap-pdp__main-img { transition: none; }
+}
+
+/* ─── MOBILE STICKY ATC ─── */
+.otap-sticky-atc {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 9000;
+  background: rgba(8,8,8,0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.otap-sticky-atc.is-visible { transform: translateY(0); }
+.otap-sticky-atc__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.otap-sticky-atc__info {
+  flex: 1;
+  min-width: 0;
+}
+.otap-sticky-atc__name {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.04em;
+}
+.otap-sticky-atc__price {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--pdp-accent);
+  letter-spacing: 0.04em;
+}
+.otap-sticky-atc__btn {
+  flex-shrink: 0;
+  height: 46px;
+  padding: 0 24px;
+  background: var(--pdp-btn-bg);
+  color: var(--pdp-btn-text);
+  border: none;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.otap-sticky-atc__btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.otap-sticky-atc__btn.is-out {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.25);
+  cursor: not-allowed;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 990px) {
+  .otap-pdp__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .otap-pdp__info-sticky { position: static; }
+  .otap-pdp__main-wrap { aspect-ratio: 3 / 4; }
+  .otap-sticky-atc { display: block; }
+}
+
+@media (max-width: 767px) {
+  .otap-pdp__container { padding: 0 16px; }
+  .otap-pdp__main-wrap { aspect-ratio: 3 / 4; }
+  .otap-pdp__thumb { width: 60px; height: 60px; }
+  .otap-pdp__actions { flex-direction: column; }
+  .otap-pdp__qty { justify-content: center; width: 100%; }
+  .otap-pdp__atc { flex: none; width: 100%; }
+  .otap-pdp__trust { grid-template-columns: 1fr; }
+  .otap-pdp__tab-head { padding: 15px 16px; }
+  .otap-pdp__tab-content { padding: 16px 16px 20px; }
+  .otap-pdp__secondary-actions { flex-wrap: wrap; }
+  .otap-pdp__ghost-btn { flex: 1; justify-content: center; }
+  /* add bottom padding so content not hidden by sticky bar */
+  #otap-pdp-{{ section.id }} { padding-bottom: calc(var(--pdp-pb) + 80px); }
+}
+
+@media (max-width: 480px) {
+  .otap-pdp__scan-label { display: none; }
+  .otap-pdp__eyebrow { gap: 8px; }
+}
+</style>
+
+<!-- ════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  var SID = '{{ section.id }}';
+  var sec = document.getElementById('otap-pdp-' + SID);
+  var stickyBar = document.getElementById('otap-sticky-' + SID);
+  if (!sec) return;
+
+  /* ── 1. SCROLL REVEAL ── */
+  var io = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      obs.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+
+  sec.querySelectorAll('[data-pdp-anim]').forEach(function (el) { io.observe(el); });
+
+  /* ── 2. THUMBNAIL GALLERY ── */
+  var thumbs     = sec.querySelectorAll('.otap-pdp__thumb');
+  var slides     = sec.querySelectorAll('.otap-pdp__main-slide');
+
+  function goToSlide(idx) {
+    slides.forEach(function (s, i) {
+      s.classList.toggle('is-active', i === idx);
+      s.style.position = i === idx ? 'relative' : 'absolute';
+    });
+    thumbs.forEach(function (t) { t.classList.toggle('is-active', parseInt(t.dataset.thumbIndex) === idx); });
+  }
+
+  thumbs.forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      goToSlide(parseInt(thumb.dataset.thumbIndex));
+    });
+  });
+  // Init positions
+  slides.forEach(function (s, i) { s.style.position = i === 0 ? 'relative' : 'absolute'; });
+
+  /* ── 3. VARIANT LOGIC ── */
+  var variantJsonEl = sec.querySelector('#PdpVariantJson-' + SID);
+  var variants   = variantJsonEl ? JSON.parse(variantJsonEl.textContent) : [];
+  var idInput    = sec.querySelector('.js-pdp-id');
+  var priceEl    = sec.querySelector('.js-pdp-price');
+  var compareEl  = sec.querySelector('.js-pdp-compare');
+  var saveEl     = sec.querySelector('.js-pdp-save');
+  var badgeEl    = sec.querySelector('.js-pdp-badge');
+  var atcBtn     = sec.querySelector('.js-pdp-atc');
+  var atcLabel   = atcBtn ? atcBtn.querySelector('.js-pdp-atc-label') : null;
+  var stickyPrice = stickyBar ? stickyBar.querySelector('.js-sticky-price') : null;
+  var stickyAtc   = stickyBar ? stickyBar.querySelector('.js-sticky-atc') : null;
+
+  var btntxt = {{ section.settings.btn_text | default: 'ADD TO CART' | json }};
+
+  function formatMoney(cents) {
+    if (window.Shopify && window.Shopify.formatMoney) {
+      return Shopify.formatMoney(cents, '{{ shop.money_format }}');
+    }
+    return (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function updateVariantUI(v) {
+    if (!v) return;
+
+    // Price
+    if (priceEl) priceEl.textContent = formatMoney(v.price);
+    if (stickyPrice) stickyPrice.textContent = formatMoney(v.price);
+
+    // Compare / save
+    if (v.compare_at_price > v.price) {
+      if (compareEl) compareEl.textContent = formatMoney(v.compare_at_price);
+      if (saveEl) {
+        var pct = Math.round((v.compare_at_price - v.price) * 100 / v.compare_at_price);
+        saveEl.textContent = 'SAVE ' + pct + '%';
+        saveEl.style.display = '';
+      }
+    } else {
+      if (compareEl) compareEl.textContent = '';
+      if (saveEl) saveEl.style.display = 'none';
+    }
+
+    // Stock badge
+    if (badgeEl) {
+      badgeEl.classList.toggle('is-out', !v.available);
+      badgeEl.querySelector('.otap-pdp__stock-dot') && (badgeEl.querySelector('.otap-pdp__stock-dot').style.display = '');
+      badgeEl.lastChild.textContent = v.available ? 'IN STOCK' : 'SOLD OUT';
+    }
+
+    // ATC
+    if (atcBtn) {
+      atcBtn.disabled = !v.available;
+      atcBtn.dataset.id = v.id;
+      atcBtn.classList.toggle('is-out', !v.available);
+      if (atcLabel) atcLabel.textContent = v.available ? btntxt : 'SOLD OUT';
+    }
+    if (stickyAtc) {
+      stickyAtc.disabled = !v.available;
+      stickyAtc.dataset.id = v.id;
+      stickyAtc.classList.toggle('is-out', !v.available);
+      stickyAtc.textContent = v.available ? btntxt : 'SOLD OUT';
+    }
+
+    // ID input
+    if (idInput) idInput.value = v.id;
+
+    // URL
+    window.history.replaceState({}, '', '?variant=' + v.id);
+  }
+
+  function findVariant() {
+    var selected = Array.from(sec.querySelectorAll('.otap-pdp__radio:checked')).map(function (r) { return r.value; });
+    if (!selected.length) return null;
+    return variants.find(function (v) {
+      return selected.every(function (val, i) { return v.options[i] === val; });
+    }) || null;
+  }
+
+  sec.querySelectorAll('.otap-pdp__radio').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      // update "selected" label
+      var pos = radio.dataset.optionPos;
+      var label = sec.querySelector('.js-opt-selected-' + SID + '-' + pos);
+      if (label) label.textContent = radio.value;
+      var v = findVariant();
+      if (v) updateVariantUI(v);
+    });
+  });
+
+  /* ── 4. QUANTITY — with live total price update ── */
+  var qtyInput = sec.querySelector('.js-qty-input');
+  var qtyMinus = sec.querySelector('.js-qty-minus');
+  var qtyPlus  = sec.querySelector('.js-qty-plus');
+
+  // Store current unit price so qty can multiply it
+  var currentUnitPrice = {{ current_variant.price | default: 0 }};
+
+  function updatePriceByQty() {
+    var qty = parseInt(qtyInput.value) || 1;
+    if (priceEl) priceEl.textContent = formatMoney(currentUnitPrice * qty);
+    if (stickyPrice) stickyPrice.textContent = formatMoney(currentUnitPrice * qty);
+  }
+
+  // Intercept updateVariantUI to also capture the new unit price
+  var _origUpdateVariantUI = updateVariantUI;
+  updateVariantUI = function(v) {
+    _origUpdateVariantUI(v);
+    currentUnitPrice = v.price;
+    // Re-apply qty multiplier after variant change
+    updatePriceByQty();
+  };
+
+  if (qtyMinus) qtyMinus.addEventListener('click', function () {
+    var v = parseInt(qtyInput.value) || 1;
+    if (v > 1) { qtyInput.value = v - 1; updatePriceByQty(); }
+  });
+  if (qtyPlus) qtyPlus.addEventListener('click', function () {
+    var v = parseInt(qtyInput.value) || 1;
+    if (v < 99) { qtyInput.value = v + 1; updatePriceByQty(); }
+  });
+  if (qtyInput) qtyInput.addEventListener('change', function () {
+    var v = parseInt(qtyInput.value) || 1;
+    if (v < 1) { qtyInput.value = 1; }
+    if (v > 99) { qtyInput.value = 99; }
+    updatePriceByQty();
+  });
+
+  /* ── 5. AJAX ADD TO CART ── */
+  function openCartSidebar() {
+    var btn = document.getElementById('ah-cart-btn');
+    if (btn) { btn.click(); return; }
+    document.dispatchEvent(new CustomEvent('cart:open'));
+    document.dispatchEvent(new CustomEvent('theme:cart:open'));
+  }
+
+  function doAddToCart(id, qty, btn, label) {
+    if (!id || btn.classList.contains('is-loading')) return;
+    btn.classList.add('is-loading');
+    btn.disabled = true;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ items: [{ id: parseInt(id, 10), quantity: qty }] })
+    })
+    .then(function (r) { if (!r.ok) throw new Error('ATC ' + r.status); return r.json(); })
+    .then(function () {
+      btn.classList.remove('is-loading');
+      btn.classList.add('is-added');
+      var orig = label.textContent;
+      label.textContent = 'ADDED';
+      document.dispatchEvent(new CustomEvent('cart:updated'));
+      document.dispatchEvent(new CustomEvent('theme:cart:refresh'));
+      setTimeout(openCartSidebar, 150);
+      setTimeout(function () {
+        btn.classList.remove('is-added');
+        btn.disabled = false;
+        label.textContent = orig;
+      }, 2500);
+    })
+    .catch(function (err) {
+      console.error('[OTAP ATC]', err);
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+    });
+  }
+
+  if (atcBtn) {
+    atcBtn.addEventListener('click', function () {
+      var id  = atcBtn.dataset.id;
+      var qty = qtyInput ? parseInt(qtyInput.value) : 1;
+      doAddToCart(id, qty, atcBtn, atcLabel);
+    });
+  }
+  if (stickyAtc) {
+    stickyAtc.addEventListener('click', function () {
+      var id  = stickyAtc.dataset.id;
+      var qty = qtyInput ? parseInt(qtyInput.value) : 1;
+      doAddToCart(id, qty, stickyAtc, stickyAtc);
+    });
+  }
+
+  /* ── 6. STICKY BAR show/hide on mobile ── */
+  if (stickyBar) {
+    var atcArea = sec.querySelector('.otap-pdp__actions');
+    var pdpSentinel = atcArea || sec;
+
+    var stickyIO = new IntersectionObserver(function (entries) {
+      var hidden = !entries[0].isIntersecting;
+      stickyBar.classList.toggle('is-visible', hidden);
+      stickyBar.setAttribute('aria-hidden', String(!hidden));
+    }, { rootMargin: '0px 0px 0px 0px', threshold: 0 });
+
+    stickyIO.observe(pdpSentinel);
+  }
+
+  /* ── 7. COLLAPSIBLE TABS ── */
+  sec.querySelectorAll('.otap-pdp__tab-head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var body    = head.nextElementSibling;
+      var isOpen  = head.classList.contains('is-open');
+
+      // Close all
+      sec.querySelectorAll('.otap-pdp__tab-head').forEach(function (h) {
+        h.classList.remove('is-open');
+        h.setAttribute('aria-expanded', 'false');
+        var b = h.nextElementSibling;
+        if (b) { b.classList.remove('is-open'); b.hidden = true; }
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        head.classList.add('is-open');
+        head.setAttribute('aria-expanded', 'true');
+        body.hidden = false;
+        // Force reflow then animate
+        body.offsetHeight;
+        body.classList.add('is-open');
+      }
+    });
+  });
+
+  /* ── 8. WISHLIST / SHARE ── */
+  var wishBtn = sec.querySelector('.js-pdp-wishlist');
+  if (wishBtn) {
+    wishBtn.addEventListener('click', function () {
+      document.dispatchEvent(new CustomEvent('wishlist:add', { detail: { product: {{ product.id | default: 0 }} } }));
+      wishBtn.style.color = 'var(--pdp-accent)';
+      wishBtn.style.borderColor = 'var(--pdp-accent)';
+    });
+  }
+
+  var shareBtn = sec.querySelector('.js-pdp-share');
+  if (shareBtn && navigator.share) {
+    shareBtn.addEventListener('click', function () {
+      navigator.share({ title: {{ product.title | default: '' | json }}, url: window.location.href });
+    });
+  } else if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      navigator.clipboard && navigator.clipboard.writeText(window.location.href);
+    });
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "OTAP Product Info",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product (For Theme Editor preview)"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Add to Cart Button Text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#080808"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Body Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / Glow Color",
+      "default": "#facc15"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Button Background",
+      "default": "#facc15"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "Button Border Color",
+      "default": "#facc15"
+    },
+    {
+      "type": "color",
+      "id": "tab_active_color",
+      "label": "Active Tab Color",
+      "default": "#facc15"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "Product Title Size (Desktop)",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "price_size_desktop",
+      "label": "Price Size (Desktop)",
+      "min": 20,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "desc_size_desktop",
+      "label": "Description Text Size (Desktop)",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "tab_content_size_desktop",
+      "label": "Tab Content Text Size (Desktop)",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Product Title Size (Mobile)",
+      "min": 22,
+      "max": 52,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "price_size_mobile",
+      "label": "Price Size (Mobile)",
+      "min": 18,
+      "max": 44,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "desc_size_mobile",
+      "label": "Description Text Size (Mobile)",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "tab_content_size_mobile",
+      "label": "Tab Content Text Size (Mobile)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "header",
+      "content": "Trust Badges"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_badges",
+      "label": "Show Trust Badges",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "trust_1_text",
+      "label": "Badge 1 Text",
+      "default": "Secure Checkout"
+    },
+    {
+      "type": "text",
+      "id": "trust_2_text",
+      "label": "Badge 2 Text",
+      "default": "Fast Shipping"
+    },
+    {
+      "type": "text",
+      "id": "trust_3_text",
+      "label": "Badge 3 Text",
+      "default": "Easy Returns"
+    },
+    {
+      "type": "text",
+      "id": "trust_4_text",
+      "label": "Badge 4 Text",
+      "default": "Worldwide Delivery"
+    },
+    {
+      "type": "header",
+      "content": "Tabs"
+    },
+    {
+      "type": "text",
+      "id": "tab1_label",
+      "label": "Tab 1 Label",
+      "default": "DESCRIPTION"
+    },
+    {
+      "type": "text",
+      "id": "tab2_label",
+      "label": "Tab 2 Label",
+      "default": "ADDITIONAL INFO"
+    },
+    {
+      "type": "richtext",
+      "id": "tab2_content",
+      "label": "Tab 2 Content (leave blank to auto-generate from product data)"
+    },
+    {
+      "type": "text",
+      "id": "tab3_label",
+      "label": "Tab 3 Label",
+      "default": "SHIPPING & RETURNS"
+    },
+    {
+      "type": "richtext",
+      "id": "tab3_content",
+      "label": "Tab 3 Content"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 20,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "OTAP Product Info"
+    }
+  ]
+}
+{% endschema %}

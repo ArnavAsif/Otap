@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "disabled": true,
+      "settings": {
+        "title": "Collections",
+        "sort": "alphabetical",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "columns_mobile": "2"
+      }
+    },
+    "collection_page_yBfHmj": {
+      "type": "collection-page",
+      "name": "OTAP System Directory",
+      "settings": {
+        "eyebrow": "SYSTEM DIRECTORY",
+        "heading": "EXPLORE CATEGORIES",
+        "subheading": "Access classified sectors. Browse apparel, figures, and artifacts.",
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "color_accent": "#facc15",
+        "color_primary": "#ef4444",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collection_page_yBfHmj"
+  ]
+}

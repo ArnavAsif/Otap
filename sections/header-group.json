@@ -1,0 +1,183 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Welcome to our store",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "disabled": true,
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-1",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "disabled": true,
+      "settings": {
+        "logo_position": "middle-left",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "custom_header_WW8AaE": {
+      "type": "custom-header",
+      "blocks": {
+        "nav_link_mHQcR4": {
+          "type": "nav_link",
+          "settings": {
+            "link_title": "Shop",
+            "link_url": "shopify://collections/all",
+            "sub_1_title": "",
+            "sub_1_url": "",
+            "sub_2_title": "",
+            "sub_2_url": "",
+            "sub_3_title": "",
+            "sub_3_url": "",
+            "sub_4_title": "",
+            "sub_4_url": "",
+            "sub_5_title": "",
+            "sub_5_url": ""
+          }
+        },
+        "nav_link_3x7fMY": {
+          "type": "nav_link",
+          "settings": {
+            "link_title": "Story",
+            "link_url": "/pages/story",
+            "sub_1_title": "",
+            "sub_1_url": "",
+            "sub_2_title": "",
+            "sub_2_url": "",
+            "sub_3_title": "",
+            "sub_3_url": "",
+            "sub_4_title": "",
+            "sub_4_url": "",
+            "sub_5_title": "",
+            "sub_5_url": ""
+          }
+        },
+        "nav_link_EU8wGy": {
+          "type": "nav_link",
+          "settings": {
+            "link_title": "Gallery",
+            "link_url": "/pages/gallery",
+            "sub_1_title": "",
+            "sub_1_url": "",
+            "sub_2_title": "",
+            "sub_2_url": "",
+            "sub_3_title": "",
+            "sub_3_url": "",
+            "sub_4_title": "",
+            "sub_4_url": "",
+            "sub_5_title": "",
+            "sub_5_url": ""
+          }
+        },
+        "nav_link_UVKhzC": {
+          "type": "nav_link",
+          "settings": {
+            "link_title": "Community",
+            "link_url": "/pages/community",
+            "sub_1_title": "",
+            "sub_1_url": "",
+            "sub_2_title": "",
+            "sub_2_url": "",
+            "sub_3_title": "",
+            "sub_3_url": "",
+            "sub_4_title": "",
+            "sub_4_url": "",
+            "sub_5_title": "",
+            "sub_5_url": ""
+          }
+        },
+        "nav_link_DrKmeV": {
+          "type": "nav_link",
+          "settings": {
+            "link_title": "Contact",
+            "link_url": "/pages/contact",
+            "sub_1_title": "",
+            "sub_1_url": "",
+            "sub_2_title": "",
+            "sub_2_url": "",
+            "sub_3_title": "",
+            "sub_3_url": "",
+            "sub_4_title": "",
+            "sub_4_url": "",
+            "sub_5_title": "",
+            "sub_5_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "nav_link_mHQcR4",
+        "nav_link_3x7fMY",
+        "nav_link_EU8wGy",
+        "nav_link_UVKhzC",
+        "nav_link_DrKmeV"
+      ],
+      "name": "Anime Header",
+      "settings": {
+        "logo": "shopify://shop_images/ChatGPT_Image_Jun_23_2026_01_01_07_PM.png",
+        "logo_height": 100,
+        "logo_height_scrolled": 60,
+        "header_height": 100,
+        "header_height_scrolled": 80,
+        "show_announcement": false,
+        "announcement_text": "🔥 Free shipping on orders over $50 — Shop Now",
+        "announcement_link": "",
+        "color_announcement_bg": "#facc15",
+        "color_announcement_text": "#000000",
+        "show_account": true,
+        "cta_text": "Shop Now",
+        "cta_link": "shopify://collections/all",
+        "fs_nav": 16,
+        "color_bg": "#0f0f0f",
+        "color_nav_text": "#ffffff",
+        "color_nav_hover": "#facc15",
+        "color_accent": "#facc15"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "custom_header_WW8AaE"
+  ]
+}

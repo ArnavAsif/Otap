@@ -1,0 +1,120 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "gallary_page_FMcimh": {
+      "type": "gallary-page",
+      "blocks": {
+        "image_mXfkik": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dont_change_anything_2K_202606231440.jpg",
+            "grid_size": "small",
+            "category": "Apparel",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        },
+        "image_rL6jKr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Group_of_stylish_anime_enthusiasts_202606240953.jpg",
+            "grid_size": "large",
+            "category": "Concept",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        },
+        "image_4EcAaL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/use_a_great_background_and_202606241431.jpg",
+            "grid_size": "small",
+            "category": "Apparel",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        },
+        "image_ykNXAt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/make_it_a_banner_img_202606231034_1.jpg",
+            "grid_size": "small",
+            "category": "Mecha",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        },
+        "image_FrjJgR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Premium_anime_merchandise_unboxing_experience__202606240950.jpg",
+            "grid_size": "wide",
+            "category": "Apparel",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        },
+        "image_TqeL74": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Matte_charcoal_gray_backdrop._2K_202606241037.jpg",
+            "grid_size": "tall",
+            "category": "Mecha",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        },
+        "image_qiqPmE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Character_into_action_figure_202606231207.jpg",
+            "grid_size": "small",
+            "category": "Concept",
+            "title": "Classified Visual",
+            "data_code": "FILE_01"
+          }
+        }
+      },
+      "block_order": [
+        "image_mXfkik",
+        "image_rL6jKr",
+        "image_4EcAaL",
+        "image_ykNXAt",
+        "image_FrjJgR",
+        "image_TqeL74",
+        "image_qiqPmE"
+      ],
+      "name": "OTAP Visual Database",
+      "settings": {
+        "eyebrow": "VISUAL ARCHIVES",
+        "heading": "SYSTEM DATABASE",
+        "bg_color": "#050505",
+        "text_color": "#ffffff",
+        "color_accent": "#facc15",
+        "color_primary": "#ef4444",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gallary_page_FMcimh"
+  ]
+}

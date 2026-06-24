@@ -1,0 +1,588 @@
+{% style %}
+  .section-{{ section.id }} {
+    --bg-color: {{ section.settings.bg_color }};
+    --text-color: {{ section.settings.text_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --fs-heading-desktop: {{ section.settings.heading_size_desktop }}px;
+    --fs-heading-mobile: {{ section.settings.heading_size_mobile }}px;
+    background-color: var(--bg-color);
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    color: var(--text-color);
+  }
+
+  .c-player__wrapper {
+    max-width: 1400px;
+    width: 95%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Main Title (Centered above player) */
+  .c-player__main-title {
+    font-size: var(--fs-heading-desktop);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 0 0 30px 0;
+    color: var(--text-color);
+  }
+
+  /* Player Container */
+  .c-player__container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7; /* Cinematic aspect ratio */
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  @media (max-width: 768px) {
+    .c-player__container { aspect-ratio: 16 / 10; }
+    .c-player__main-title { font-size: var(--fs-heading-mobile); margin-bottom: 20px;}
+  }
+
+  /* Media Layers */
+  .c-player__media-track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .c-player__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s;
+  }
+
+  .c-player__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  .c-player__slide video,
+  .c-player__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* UI Overlay Container */
+  .c-player__ui {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none; /* Let clicks pass through to media */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Top Tag */
+  .c-player__top-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin: 20px;
+    width: max-content;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .c-player__top-tag svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* Center Play Button (Interactive) */
+  .c-player__center-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    opacity: 0; /* Hidden by default when playing */
+  }
+
+  .c-player__center-btn:hover { transform: translate(-50%, -50%) scale(1.05); background: #fff; }
+  .c-player__center-btn svg { width: 30px; height: 30px; fill: #000; margin-left: 6px; }
+
+  /* Show center button when paused */
+  .c-player__container.is-paused .c-player__center-btn { opacity: 1; }
+  /* Hide center button completely for image slides */
+  .c-player__container.is-image-slide .c-player__center-btn { display: none; }
+
+  /* Clickable area to toggle play/pause */
+  .c-player__click-area {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  /* Bottom Control Bar */
+  .c-player__bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    padding: 40px 30px 20px;
+    pointer-events: auto;
+  }
+
+  .c-player__bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 16px;
+  }
+
+  .c-player__slide-title {
+    color: #fff;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  }
+
+  .c-player__controls-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .c-player__counter {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .c-player__nav-arrows {
+    display: flex;
+    gap: 8px;
+  }
+
+  .c-player__arrow {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+  }
+
+  .c-player__arrow:hover { color: var(--accent-color); }
+  .c-player__arrow svg { width: 20px; height: 20px; stroke-width: 2px; }
+
+  /* Progress Bar */
+  .c-player__progress-bg {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .c-player__progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--accent-color);
+    width: 0%;
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--accent-color);
+  }
+{% endstyle %}
+
+<section class="section-{{ section.id }}" id="cinematic-{{ section.id }}">
+  <div class="c-player__wrapper">
+    
+    <!-- Main Center Title -->
+    {% if section.settings.heading != blank %}
+      <h2 class="c-player__main-title">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="c-player__container js-player-container">
+      
+      <!-- Clickable Overlay for Pause/Play -->
+      <div class="c-player__click-area js-toggle-play"></div>
+
+      <!-- Media Tracks -->
+      <div class="c-player__media-track">
+        {% for block in section.blocks %}
+          <div class="c-player__slide js-slide" 
+               data-index="{{ forloop.index0 }}" 
+               data-title="{{ block.settings.slide_title }}"
+               data-tag="{{ block.settings.tag_text }}"
+               data-type="{% if block.settings.video != blank %}video{% else %}image{% endif %}"
+               {{ block.shopify_attributes }}>
+            
+            {% if block.settings.video != blank %}
+              {{ block.settings.video | video_tag: 
+                 autoplay: false, 
+                 loop: false, 
+                 muted: true, 
+                 controls: false, 
+                 class: 'js-video-el',
+                 image_size: '1200x'
+              }}
+            {% elsif block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy' }}
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag }}
+            {% endif %}
+            
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- UI Overlay -->
+      <div class="c-player__ui">
+        
+        <!-- Top Left Tag -->
+        <div class="c-player__top-tag js-top-tag">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span class="js-tag-text">PLAY TRAILER</span>
+        </div>
+
+        <!-- Center Play Icon -->
+        <button class="c-player__center-btn js-toggle-play" aria-label="Play/Pause">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+
+        <!-- Bottom Controls -->
+        <div class="c-player__bottom-bar">
+          <div class="c-player__bottom-content">
+            <h3 class="c-player__slide-title js-slide-title">OTAP CINEMATIC UNIVERSE</h3>
+            
+            <div class="c-player__controls-right">
+              <div class="c-player__counter">
+                <span class="js-current-count">01</span> / <span class="js-total-count">03</span>
+              </div>
+              
+              <div class="c-player__nav-arrows">
+                <button class="c-player__arrow js-prev-btn" aria-label="Previous">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="c-player__arrow js-next-btn" aria-label="Next">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="c-player__progress-bg">
+            <div class="c-player__progress-fill js-progress-fill"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const container = document.getElementById('cinematic-{{ section.id }}');
+  if (!container) return;
+
+  const playerWrapper = container.querySelector('.js-player-container');
+  const slides = container.querySelectorAll('.js-slide');
+  const totalCountEl = container.querySelector('.js-total-count');
+  const currentCountEl = container.querySelector('.js-current-count');
+  const slideTitleEl = container.querySelector('.js-slide-title');
+  const tagTextEl = container.querySelector('.js-tag-text');
+  const progressFill = container.querySelector('.js-progress-fill');
+  
+  const prevBtn = container.querySelector('.js-prev-btn');
+  const nextBtn = container.querySelector('.js-next-btn');
+  const toggleBtns = container.querySelectorAll('.js-toggle-play');
+
+  if (slides.length === 0) return;
+
+  const totalSlides = slides.length;
+  totalCountEl.textContent = totalSlides.toString().padStart(2, '0');
+
+  let currentIndex = 0;
+  let animFrameId;
+  let imgStartTime;
+  const IMG_DURATION = 5000; // 5 seconds for image
+  let isPaused = false;
+  let pauseStartTime = 0;
+  let totalPausedTime = 0;
+
+  function initSlide(index) {
+    // Reset Everything
+    cancelAnimationFrame(animFrameId);
+    progressFill.style.width = '0%';
+    isPaused = false;
+    totalPausedTime = 0;
+    playerWrapper.classList.remove('is-paused');
+
+    // Hide all, Pause all videos
+    slides.forEach(slide => {
+      slide.classList.remove('is-active');
+      const vid = slide.querySelector('video');
+      if (vid) {
+        vid.pause();
+        vid.currentTime = 0;
+      }
+    });
+
+    // Activate Current
+    const currentSlide = slides[index];
+    currentSlide.classList.add('is-active');
+
+    // Update UI Text
+    currentCountEl.textContent = (index + 1).toString().padStart(2, '0');
+    slideTitleEl.textContent = currentSlide.dataset.title || 'CINEMATIC VIEW';
+    tagTextEl.textContent = currentSlide.dataset.tag || (currentSlide.dataset.type === 'video' ? 'PLAY TRAILER' : 'VIEW GALLERY');
+
+    const type = currentSlide.dataset.type;
+
+    if (type === 'video') {
+      playerWrapper.classList.remove('is-image-slide');
+      const video = currentSlide.querySelector('video');
+      if (video) {
+        video.play().catch(e => console.log('Autoplay blocked:', e));
+        
+        // Handle Video Progress
+        const updateVideoProgress = () => {
+          if (!isPaused && video.duration) {
+            const percent = (video.currentTime / video.duration) * 100;
+            progressFill.style.width = percent + '%';
+          }
+          if (!video.ended) {
+            animFrameId = requestAnimationFrame(updateVideoProgress);
+          }
+        };
+        animFrameId = requestAnimationFrame(updateVideoProgress);
+
+        // On End, go next
+        video.onended = () => goNext();
+      }
+    } else {
+      // Image Slide Logic
+      playerWrapper.classList.add('is-image-slide');
+      imgStartTime = Date.now();
+      
+      const updateImageProgress = () => {
+        if (isPaused) {
+          animFrameId = requestAnimationFrame(updateImageProgress);
+          return;
+        }
+
+        const elapsed = (Date.now() - imgStartTime) - totalPausedTime;
+        const percent = Math.min((elapsed / IMG_DURATION) * 100, 100);
+        progressFill.style.width = percent + '%';
+
+        if (elapsed < IMG_DURATION) {
+          animFrameId = requestAnimationFrame(updateImageProgress);
+        } else {
+          goNext();
+        }
+      };
+      animFrameId = requestAnimationFrame(updateImageProgress);
+    }
+  }
+
+  function goNext() {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    initSlide(currentIndex);
+  }
+
+  function goPrev() {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    initSlide(currentIndex);
+  }
+
+  function togglePlayPause() {
+    const currentSlide = slides[currentIndex];
+    if (currentSlide.dataset.type === 'image') return; // Don't pause images visually
+
+    const video = currentSlide.querySelector('video');
+    if (video) {
+      if (video.paused) {
+        video.play();
+        isPaused = false;
+        playerWrapper.classList.remove('is-paused');
+      } else {
+        video.pause();
+        isPaused = true;
+        playerWrapper.classList.add('is-paused');
+      }
+    }
+  }
+
+  // Event Listeners
+  nextBtn.addEventListener('click', goNext);
+  prevBtn.addEventListener('click', goPrev);
+  toggleBtns.forEach(btn => btn.addEventListener('click', togglePlayPause));
+
+  // Start First Slide
+  initSlide(currentIndex);
+});
+</script>
+
+{% schema %}
+{
+  "name": "Cinematic Player",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Title",
+      "default": "DISCOVER THE UNIVERSE"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Desktop Title Size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 16,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile Title Size",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#050505"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Progress Bar / Accent Color",
+      "default": "#ef4444"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "px",
+      "label": "Top Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "px",
+      "label": "Bottom Padding"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media",
+      "name": "Video / Image Slide",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (MP4)",
+          "info": "If video is added, it will auto-play and slide when finished."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (Fallback or Static Slide)",
+          "info": "Used if no video is selected. Stays for 5 seconds."
+        },
+        {
+          "type": "text",
+          "id": "slide_title",
+          "label": "Slide Bottom Title",
+          "default": "OTAP CINEMATIC UNIVERSE"
+        },
+        {
+          "type": "text",
+          "id": "tag_text",
+          "label": "Top Left Tag Text",
+          "default": "PLAY TRAILER"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cinematic Player",
+      "blocks": [
+        { "type": "media", "settings": { "slide_title": "CYBERPUNK TEASER", "tag_text": "PLAY TRAILER" } },
+        { "type": "media", "settings": { "slide_title": "NEW COLLECTION", "tag_text": "VIEW GALLERY" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

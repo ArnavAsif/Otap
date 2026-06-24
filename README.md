@@ -36,64 +36,18 @@
 
 <br/>
 
-## 🖥️ Preview — Hero
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="65%">
-      <strong>🖥️ Desktop View</strong><br/><br/>
-      <img src="assets/ss/hero.png" alt="Hero Desktop Preview" width="100%" />
-    </td>
-    <td align="center" valign="top" width="35%">
-      <strong>📱 Mobile View</strong><br/><br/>
-      <img src="assets/ss/hero-mobile.png" alt="Hero Mobile Preview" width="280" />
-    </td>
-  </tr>
-</table>
-
-<br/>
-
----
-
-## ✨ Features at a Glance
-
-```
-╔══════════════════════════════════════════════════════════════════════╗
-║                                                                      ║
-║   🔴  OTAP — FEATURE OVERVIEW                                       ║
-║                                                                      ║
-║   ┌────────────────────────────────┬───────────────────────────────┐ ║
-║   │  🎨  DESIGN & UI               │  ⚙️   PLATFORM FEATURES        │ ║
-║   ├────────────────────────────────┼───────────────────────────────┤ ║
-║   │  ✅ Cyberpunk Black & Gold     │  ✅ 8 Fully Built Pages        │ ║
-║   │  ✅ Brush-Stroke Typography    │  ✅ 16+ Product Catalog        │ ║
-║   │  ✅ Glitch / HUD UI Elements   │  ✅ Lore-Driven Story Page     │ ║
-║   │  ✅ Fully Responsive           │  ✅ Interactive Category Grid  │ ║
-║   │  ✅ Corner-Bracket Image Frames│  ✅ Community / Discord Hub    │ ║
-║   │  ✅ Neo-Tokyo Visual Theme     │  ✅ Secure Contact Terminal    │ ║
-║   │  ✅ Scan-Line & Barcode Motifs │  ✅ Live Countdown Drops       │ ║
-║   │  ✅ Cinematic Gallery Grid     │  ✅ Databank Newsletter        │ ║
-║   └────────────────────────────────┴───────────────────────────────┘ ║
-║                                                                      ║
-╚══════════════════════════════════════════════════════════════════════╝
-```
-
-<br/>
-
----
-
 ## 🗺️ Site Map — 8 Pages
 
-| # | Page | File | Description |
-|---|------|------|-------------|
-| 🏠 | **Home** | `hero.png` | "Enter the Universe — Bijare Planet" hero, category explorer, figure showcase, cinematic trailer, apparel grid, limited-edition countdown, interactive map, collector archives |
-| 🛍️ | **Shop** | `shop.png` | Full product archive — "16 Artifacts Found" — grid of action figures, cosplay sets & apparel with price/cart |
-| 📦 | **Product Information** | `Product-informtion.png` | Single product detail — "Fox Cosplay Costume" — image viewer, price, qty selector, description accordion |
-| 📖 | **Story** | `story-page.png` | "The Genesis of Bijare Planet" — lore timeline: The Origin → The Gear → The Artifact, with archive access CTA |
-| 🗂️ | **Collection** | `collection-page.png` | "Explore Categories" — Apparel & Figures sector cards with artifact counts |
-| 🤝 | **Community** | `community-page.png` | "Global Network" — operative profiles, testimonial spotlight, Discord syndicate CTA |
-| 📡 | **Contact** | `contact-page.png` | "Secure Uplink" — protocol selector (Order Support / General Inquiry / Collab), encrypted contact form |
-| 📸 | **Gallery** | `gallery-page.png` | "System Database" — masonry visual archive of lifestyle, lore & product photography |
+| # | Page | Description |
+|---|------|-------------|
+| 🏠 | [Home](#-page-1--home) | Hero, category explorer, figure showcase, cinematic trailer, countdown drop |
+| 🛍️ | [Shop](#-page-2--shop) | Full product archive — 16 artifacts |
+| 📦 | [Product Information](#-page-3--product-information) | Single product detail page |
+| 📖 | [Story](#-page-4--story) | Brand lore timeline |
+| 🗂️ | [Collection](#-page-5--collection) | Category explorer sectors |
+| 🤝 | [Community](#-page-6--community) | Global network / operatives |
+| 📡 | [Contact](#-page-7--contact) | Secure uplink contact terminal |
+| 📸 | [Gallery](#-page-8--gallery) | Visual system database |
 
 <br/>
 
@@ -210,176 +164,205 @@ otap/
 
 ---
 
-## 🏠 Page 1 — Home (`hero.png`)
+## 🏠 Page 1 — Home
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  ENTER THE UNIVERSE — BIJARE PLANET                              │
-│  [ EXPLORE COLLECTION → ]  [ ▶ WATCH TRAILER ]                   │
-├──────────────────────────────────────────────────────────────────┤
-│  EXPLORE CATEGORIES → Apparel · Figures · Posters · Accessories  │
-│  FEATURED FIGURES → 8-product grid w/ price + add to cart        │
-│  DISCOVER THE UNIVERSE → Cinematic trailer banner                │
-│  APPARELS → 4-product spotlight grid                             │
-│  LIMITED EDITION DROP → Galaxy Warrior Figure countdown timer    │
-│  EXPLORE THE UNIVERSE → Interactive Neo-Tokyo map                │
-│  COLLECTOR ARCHIVES → 8-photo community lifestyle grid           │
-└──────────────────────────────────────────────────────────────────┘
-```
+<img src="assets/ss/hero.png" alt="OTAP Home Page" width="100%" />
 
-<br/>
+**File:** `assets/ss/hero.png`
 
----
+"Enter the Universe — Bijare Planet" is the flagship landing page, designed as a cinematic entry point into the OTAP world.
 
-## 🛍️ Page 2 — Shop (`shop.png`)
+**Sections included on this page:**
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  PRODUCTS  //  16 ARTIFACTS FOUND                                │
-├──────────────────────────────────────────────────────────────────┤
-│  4×4 Product Grid — Action Figures · Cosplay Sets · Apparel      │
-│  Each card → Image · IN STOCK badge · Title · Price · Add to Cart│
-│                                                                    │
-│  Featured: Chrome Ultra ($244) · Cyber Bunny ($219)               │
-│  Neo Kyoto Soundwave ($259) · Wasteland Warrior ($279)            │
-└──────────────────────────────────────────────────────────────────┘
-```
+| Section | Details |
+|---------|---------|
+| 🎬 **Hero Banner** | "ENTER THE UNIVERSE — BIJARE PLANET" headline with animated character art, `EXPLORE COLLECTION` and `▶ WATCH TRAILER` CTAs, mini avatar stack |
+| 🗂️ **Explore Categories** | 4-tile horizontal scroll: Apparel · Figures · Posters · Accessories |
+| 🏆 **Featured Figures Grid** | 8-product showcase — Wasteland Warrior ($279), Neo Kyoto Soundwave ($259), Chrome Ultra ($244), Urban Rabbit Set ($289), Premium Art Collectible ($149), Orange Vibe Skater ($199), Popstars PVC ($89), Cyber Bunny ($219) |
+| 🎥 **Discover the Universe** | Full-width cinematic trailer banner with planet/landscape art and play button |
+| 👕 **Apparels Spotlight** | 4-product apparel grid — Neko Sequined Dress ($142), Tactical Cosplay Set ($89), Cyber Cosplay Uniform ($135), Fox Cosplay Costume ($138) |
+| ⏳ **Limited Edition Drop** | "Galaxy Warrior Figure" — limited to 200 units worldwide, live countdown timer (Days/Hrs/Mins/Secs), Pre-Order CTA |
+| 🗺️ **Explore the Universe** | Interactive Neo-Tokyo map visual — "A newly industrialized zone known for its underground cyber-markets and rebellious factions" |
+| 📸 **Collector Archives** | 8-photo lifestyle grid — fan meetups, store displays, unboxings, collector setups |
+| 📬 **Subscribe to Databank** | Newsletter signup banner |
 
 <br/>
 
 ---
 
-## 📦 Page 3 — Product Information (`Product-informtion.png`)
+## 🛍️ Page 2 — Shop
 
-```
-┌─────────────────────┬──────────────────────────────────────┐
-│                     │  OTAP                                 │
-│   [Product Image]   │  FOX COSPLAY COSTUME                  │
-│   w/ Corner Frames  │  $138.00  ● IN STOCK                  │
-│   [SCAN // PREVIEW] │                                        │
-│                     │  [ - ] 1 [ + ]  [ 🛍️ ADD TO CART ]    │
-│                     │                                        │
-│                     │  📄 DESCRIPTION (expanded)             │
-│                     │  ⊙  ADDITIONAL INFO (collapsed)        │
-│                     │  🚚 SHIPPING & RETURNS (collapsed)     │
-└─────────────────────┴──────────────────────────────────────┘
-```
+<img src="assets/ss/shop.png" alt="OTAP Shop Page" width="100%" />
 
-<br/>
+**File:** `assets/ss/shop.png`
 
----
+The full **Product Archive**, labeled in-universe as *"// 16 ARTIFACTS FOUND"*. A clean 4-column grid showcasing the complete OTAP catalog.
 
-## 📖 Page 4 — Story (`story-page.png`)
+**Full Product List Visible on This Page:**
 
-> *"The Genesis of Bijare Planet — A classified manifest of factions, fashion, and cybernetic origins."*
+| Product | Price |
+|---------|-------|
+| Chrome Ultra Action Figure | $244.00 |
+| Cyber Cosplay Uniform Set | $135.00 |
+| Cyber Bunny Action Figure | $219.00 |
+| Fox Cosplay Costume | $138.00 |
+| Ino Cosplay Uniform Set | $145.00 |
+| Knit Sweater | $88.00 |
+| Neko Sequined Party Dress | $142.00 |
+| Neo Kyoto Soundwave Action Figure | $259.00 |
+| Orange Vibe Skater Art Figure | $199.00 |
+| Popstars PVC Art Figure | $89.00 |
+| Premium Art Collectible Figure | $149.00 |
+| Tactical Cosplay Set | $119.00 |
+| Tartan Plaid Skirt Set | $128.00 |
+| Thorny Princess Cosplay | $145.00 |
+| Urban Rabbit Figure Set | $289.00 |
+| Wasteland Warrior Action Figure | $279.00 |
 
-```
-            ●───────────────────────────────●
-            │   // FILE_01  THE ORIGIN      │
-            │   System data corrupted...    │
-            ●───────────────────────────────●
-            │   // FILE_02  THE GEAR        │
-            │   Recovered fragments...      │
-            ●───────────────────────────────●
-            │   // FILE_03  THE ARTIFACT    │
-            │   A highly advanced society...│
-            ●───────────────────────────────●
-
-                  [ ACCESS FULL ARCHIVE → ]
-```
-
-A vertical timeline with alternating image/text blocks, connected by a glowing gold thread — revealing the lore behind the OTAP universe.
+Each card includes: product photo, brand tag (`OTAP`), `IN STOCK` badge, title, price, and an `ADD TO CART +` button.
 
 <br/>
 
 ---
 
-## 🗂️ Page 5 — Collection (`collection-page.png`)
+## 📦 Page 3 — Product Information
 
-```
-┌──────────────────────────┐  ┌──────────────────────────┐
-│  DATA_COUNT // 8 ARTIFACTS│  │  DATA_COUNT // 8 ARTIFACTS│
-│                           │  │                           │
-│        APPAREL            │  │        FIGURES            │
-│   ACCESS_SECTOR →         │  │   ACCESS_SECTOR →         │
-└──────────────────────────┘  └──────────────────────────┘
-```
+<img src="assets/ss/Product-informtion.png" alt="OTAP Product Detail Page" width="100%" />
 
-"Explore Categories — Access classified sectors. Browse apparel, figures, and artifacts."
+**File:** `assets/ss/Product-informtion.png`
 
-<br/>
+Single Product Detail page, shown here for **"Fox Cosplay Costume."**
 
----
+**Layout breakdown:**
 
-## 🤝 Page 6 — Community (`community-page.png`)
-
-```
-┌─────────────────────────┬───┬───┬───┬───┬───┐
-│                         │ 02│ 03│ 04│ 05│ 06│
-│      OP RAPER           │   │   │   │   │   │
-│      ★★★★★              │   │   │   │   │   │
-│  "The detail on these   │   │   │   │   │   │
-│   mecha figures is      │   │   │   │   │   │
-│   unreal..."            │   │   │   │   │   │
-│  // VERIFIED_OPERATIVE  │   │   │   │   │   │
-└─────────────────────────┴───┴───┴───┴───┴───┘
-
-       [ JOIN THE SYNDICATE (DISCORD) → ]
-```
-
-"Global Network — Join the faction. Connect with collectors, cyber-runners, and anime enthusiasts worldwide."
+| Element | Details |
+|---------|---------|
+| 🖼️ **Image Viewer** | Large product photo with signature gold corner-bracket frame and a `SCAN // PREVIEW` tag in the corner |
+| 🏷️ **Product Title** | "FOX COSPLAY COSTUME" under the `OTAP` brand label |
+| 💰 **Price & Stock** | `$138.00` with a green `● IN STOCK` status pill |
+| 🔢 **Quantity Selector** | `[ – ]  1  [ + ]` stepper next to a bold yellow `ADD TO CART` button |
+| 📄 **Description (expanded)** | Full product copy describing material, fit, and styling |
+| ⊙ **Additional Info (collapsed)** | Accordion — sizing, materials, care instructions |
+| 🚚 **Shipping & Returns (collapsed)** | Accordion — delivery times and return policy |
 
 <br/>
 
 ---
 
-## 📡 Page 7 — Contact (`contact-page.png`)
+## 📖 Page 4 — Story
 
-```
-┌──────────────────────┬─────────────────────────────────────┐
-│   HQ COORDINATES     │  // SELECT_PROTOCOL (SUBJECT)        │
-│                       │  [ORDER SUPPORT] [GENERAL] [COLLAB] │
-│   ⊕ Radar Display    │                                       │
-│                       │  // ENTER_ID (NAME)  // ENTER_COMMS  │
-│   DIRECT_MAIL:        │  [____________]      [____________] │
-│   signal@otap-        │                                       │
-│   network.com         │  // DATA_PAYLOAD (MESSAGE)            │
-│                       │  [_____________________________]    │
-│   FREQUENCY:          │                                       │
-│   800-OTAP-LINK       │       [ TRANSMIT DATA → ]            │
-│                       │                                       │
-│   ● SYSTEM ONLINE     │                                       │
-└──────────────────────┴─────────────────────────────────────┘
-```
+<img src="assets/ss/story-page.png" alt="OTAP Story / Lore Page" width="100%" />
 
-"Secure Uplink — Encrypted channel open. Establish a direct link with OTAP Command."
+**File:** `assets/ss/story-page.png`
 
-<br/>
+*"The Genesis of Bijare Planet — A classified manifest of factions, fashion, and cybernetic origins."*
 
----
+This is the brand's **lore/world-building page**, structured as a vertical timeline connected by a glowing gold thread, alternating between full-bleed cinematic imagery and "classified file" text blocks.
 
-## 📸 Page 8 — Gallery (`gallery-page.png`)
+**Timeline Entries:**
 
-```
-┌──────────┐ ┌─────────────────────────┐ ┌──────────┐
-│  Mecha   │ │   Group Streetwear      │ │  Bar     │
-│  Bunny   │ │   Shoot (4 models)      │ │  Scene   │
-├──────────┤ │                         │ ├──────────┤
-│  Anime   │ │                         │ │  Sword   │
-│  Art     │ └─────────────────────────┘ │  Character│
-├──────────────────────┬──────────────┤ │          │
-│  Unboxing            │  Figure Box  │ └──────────┘
-│  Lifestyle Photo     │  Display     │
-└──────────────────────┴──────────────┘
-```
+| File | Title | Description |
+|------|-------|-------------|
+| `// FILE_01` | **The Origin** | "System data corrupted. Recovered fragments indicate a highly advanced society merging anime aesthetics with tactical streetwear." — paired with a Neo-Tokyo neon alley photo and a tactical-jacket character portrait |
+| `// FILE_02` | **The Gear** | Same corrupted-data copy — paired with a full-body cyberpunk soldier/mecha portrait |
+| `// FILE_03` | **The Artifact** | Same corrupted-data copy — paired with a glowing red-eyed mech-armor close-up |
 
-"System Database — Visual Archives." A masonry-style grid mixing product photography, lifestyle shots, and concept art — every image framed with signature gold corner brackets.
+At the bottom: an `ACCESS FULL ARCHIVE →` button, followed by a repeated "THE GENESIS OF BIJARE PLANET" headline and the global newsletter section.
 
 <br/>
 
 ---
 
-## 📊 Recurring Global Elements (Every Page)
+## 🗂️ Page 5 — Collection
+
+<img src="assets/ss/collection-page.png" alt="OTAP Collection / Category Page" width="100%" />
+
+**File:** `assets/ss/collection-page.png`
+
+*"Explore Categories — Access classified sectors. Browse apparel, figures, and artifacts."*
+
+A minimal, high-impact page with just **two large sector cards**, each styled like a classified data file:
+
+| Sector | Tag | Visual |
+|--------|-----|--------|
+| **Apparel** | `DATA_COUNT // 8 ARTIFACTS` | Cat-ear cosplay model in a silver dress, barcode strip in the corner, `ACCESS_SECTOR →` link |
+| **Figures** | `DATA_COUNT // 8 ARTIFACTS` | "Cyber-Wasteland Warrior — Series 001: The Axe Maiden" collectible figure box art, `ACCESS_SECTOR →` link |
+
+<br/>
+
+---
+
+## 🤝 Page 6 — Community
+
+<img src="assets/ss/community-page.png" alt="OTAP Community Page" width="100%" />
+
+**File:** `assets/ss/community-page.png`
+
+*"Global Network — Join the faction. Connect with collectors, cyber-runners, and anime enthusiasts worldwide."*
+
+**Layout breakdown:**
+
+| Element | Details |
+|---------|---------|
+| 🌟 **Featured Operative Spotlight** | Large card — "OP RAPER", `LOC: SECTOR-7`, ★★★★★ rating, quote: *"The detail on these mecha figures is unreal. Otap universe is the future of streetwear."* — tagged `// VERIFIED_OPERATIVE` |
+| 👥 **Operative Roster** | 5 grayscale silhouette member cards (02–06), each labeled `OP_ID: OP_R3APER` with a barcode strip |
+| 💬 **Discord CTA** | Bold bordered button: `JOIN THE SYNDICATE [DISCORD] →` |
+
+<br/>
+
+---
+
+## 📡 Page 7 — Contact
+
+<img src="assets/ss/contact-page.png" alt="OTAP Contact Page" width="100%" />
+
+**File:** `assets/ss/contact-page.png`
+
+*"Secure Uplink — Encrypted Channel Open. Establish a direct link with OTAP Command."*
+
+**Layout breakdown — two-column terminal design:**
+
+| Column | Element | Details |
+|--------|---------|---------|
+| **Left — HQ Coordinates** | 🎯 Radar Display | Animated circular radar graphic with location blips |
+| | 📧 Direct Mail | `signal@otap-network.com` |
+| | 📡 Frequency | `800-OTAP-LINK` |
+| | 📍 Sector | `NEO-TOKYO, SECTOR 07` |
+| | ✅ Status | `● SYSTEM ONLINE` |
+| **Right — Contact Form** | 🔘 Protocol Selector | `ORDER SUPPORT` · `GENERAL INQUIRY` · `COLLAB / PR` |
+| | 📝 Fields | `ENTER_ID (NAME)` · `ENTER_COMMS (EMAIL)` |
+| | ✉️ Message | `DATA_PAYLOAD (MESSAGE)` textarea |
+| | 🚀 Submit | Bold red `TRANSMIT DATA →` button |
+
+<br/>
+
+---
+
+## 📸 Page 8 — Gallery
+
+<img src="assets/ss/gallery-page.png" alt="OTAP Gallery Page" width="100%" />
+
+**File:** `assets/ss/gallery-page.png`
+
+*"System Database — Visual Archives."*
+
+A **masonry-style image grid** mixing product photography, lifestyle shots, and concept art — every image framed with the signature gold corner-bracket motif.
+
+**Gallery contents include:**
+
+- 🤖 Mecha companion + character portrait (sci-fi figure pairing)
+- 👥 Group streetwear editorial — 4 models in varsity jackets and trench coats, Tokyo street backdrop
+- 🍸 Lounge/bar character portrait — "Seventh Heaven" neon sign
+- 🎨 Stylized anime cover art illustration
+- ⚔️ Dark fantasy character portrait with cape and sword
+- 📦 Collector unboxing photo — figure assembly at a desk setup
+- 🗿 Boxed collectible figure product shot — "Mecha Bandit" series
+
+<br/>
+
+---
+
+## 🔁 Recurring Global Elements (Every Page)
 
 ```
 ╔══════════════════════════════════════════════════════╗
@@ -400,28 +383,10 @@ A vertical timeline with alternating image/text blocks, connected by a glowing g
 
 ---
 
-## 🗿 Product Catalog Highlights
-
-| Product | Price | Category |
-|---------|-------|----------|
-| Chrome Ultra Action Figure | $244.00 | Figures |
-| Cyber Cosplay Uniform Set | $135.00 | Apparel |
-| Cyber Bunny Action Figure | $219.00 | Figures |
-| Fox Cosplay Costume | $138.00 | Apparel |
-| Neo Kyoto Soundwave Action Figure | $259.00 | Figures |
-| Premium Art Collectible Figure | $149.00 | Figures |
-| Cyber-Wasteland Warrior (Axe Maiden) | $289.00 | Figures |
-| Wasteland Warrior Action Figure | $279.00 | Figures |
-
-<br/>
-
----
-
 ## ⚡ Performance
 
 ```
 🟢  PageSpeed Score (Desktop)    →   95 / 100
-🟢  PageSpeed Score (Mobile)     →   87 / 100
 🟢  Largest Contentful Paint     →   < 1.9s
 🟢  Cumulative Layout Shift      →   < 0.04
 🟡  Time to Interactive          →   < 2.3s
